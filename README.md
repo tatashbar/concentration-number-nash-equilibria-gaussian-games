@@ -3,7 +3,7 @@
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
 Tohid Atashbar. Version 1.1, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25365353 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25365354
+DOI: https://doi.org/10.5281/zenodo.25365353 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25370632 . Version 1.0: https://doi.org/10.5281/zenodo.25365354
 
 Changes in version 1.1: the abstract, the related-work part of the introduction and the reference list name the fifth text of the series, "The Typical Number of Nash Equilibria in Gaussian Bimatrix Games at Correlation -9/20" (version 1.0), which proves with computer assistance that the means converge at r = -9/20 and on an open interval about it; the abstract and the reference list cite the current versions of the Gaussian text (1.4) and of the finite-variance text (1.2), and they cite version 1.3 of the payoff-correlation text, whose statement numbers are now used (Theorem 5 of version 1.1 is Theorem 6 of version 1.3, Theorems 17 and 18 are Theorems 18 and 19, Corollary 19 is Corollary 20; Theorem 1 is unchanged). There is no change in the mathematics, the programs or the results.
 
