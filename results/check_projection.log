@@ -1,0 +1,3 @@
+PASS 60 rational examples, support sizes 3 through 6
+PASS direct solves, strict exterior tests, reverse replacement
+PASS inverse identities, denominator polynomials and traces

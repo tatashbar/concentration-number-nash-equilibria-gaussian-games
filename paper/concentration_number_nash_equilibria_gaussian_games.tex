@@ -1,0 +1,2563 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Concentration of the Number of Nash Equilibria in Gaussian Bimatrix Games Across the Full Correlation Range},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\newcommand{\paperversion}{1.0}
+\newcommand{\paperdate}{17 December 2026}
+\newcommand{\repourl}{https://github.com/tatashbar/concentration-number-nash-equilibria-gaussian-games}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\setlength{\emergencystretch}{2.3em}
+\allowdisplaybreaks[2]
+\widowpenalty=7000\clubpenalty=7000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setcounter{MaxMatrixCols}{12}
+\title{Concentration of the Number of Nash Equilibria\\ in Gaussian Bimatrix Games\\ Across the Full Correlation Range}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version \paperversion, \paperdate}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count all pure and mixed Nash equilibria in an $n\times n$ game
+with independent standard Gaussian payoff pairs of within-cell
+correlation $r$. Let $N_n(r)$ be this count and $a_n(r)$ the
+expectation of $n^{-1}\log N_n(r)$. We prove that for every
+deterministic sequence $r_n\in[-1,1]$,
+\[
+ \frac{\log N_n(r_n)}{n}-a_n(r_n)\longrightarrow0
+ \quad\text{almost surely and in every finite }L^p .
+\]
+The result includes identical payoffs and zero sum in every
+dimension. At each fixed positive deviation the upper tail decays
+exponentially in $n$ and the lower tail admits a stretched
+exponential bound, uniformly in $r$. The functions $a_n$ are
+equicontinuous up to both endpoints. For games coupled by the same
+two Gaussian matrices we also control upward deviations
+simultaneously at every regular correlation; we give no
+simultaneous lower bound. We do not prove that the means $a_n(r)$
+converge.
+The proof replaces a single Gaussian projection. Only a small
+fraction of equilibria need survive the replacement. Counting
+the survivors in reverse cancels the cost of selecting them.
+To compare nearby correlations, a separate perturbation moves both
+strategies within their supports: each equilibrium support pair of
+linear size remains an equilibrium with conditional probability at
+least $e^{-Cn\epsilon}$,
+where $\epsilon$ tends to zero with the size of the perturbation.
+These arguments
+reduce existence of a continuous limiting rate on the closed
+interval to convergence of the means on a dense subset of its
+interior. The text belongs to a series with our texts ``The Typical
+Number of Nash Equilibria in Gaussian Bimatrix Games'' (version 1.2,
+doi:10.5281/zenodo.25341317), ``Finite-Variance Universality for
+the Typical Number of Nash Equilibria'' (version 1.0,
+doi:10.5281/zenodo.25362771) and ``Payoff Correlation and the
+Typical Number of Nash Equilibria'' (version 1.1,
+doi:10.5281/zenodo.25363143). The paper has not yet been peer
+reviewed.
+\end{abstract}
+
+\noindent\textit{Keywords.} Random bimatrix games, Nash equilibria,
+number of equilibria, concentration of measure, correlated payoffs,
+identical payoffs, zero-sum games.
+\par\smallskip\noindent\textit{JEL classification.} C72.
+
+\section{The equilibrium count in a typical game}\label{main:sec}
+Games with unusually many equilibria can dominate the expected
+count. In that case the mean gives a poor guide to what an observer
+sees in one realization. A more stable
+quantity is the logarithm of the count per action. How much does
+it fluctuate from one game to another when the two players'
+payoffs can become arbitrarily strongly correlated?
+
+\subsection{Model and main statements}
+
+Let $X,Y$ be independent $n$ by $n$ matrices of independent standard
+normal entries. With $-1\le r\le1$ the row and column payoff matrices
+are
+\[
+ A=X,\qquad B=B(r)=rX+\sqrt{1-r^2}\,Y .
+\]
+A pair of probability vectors $p,q$ is an equilibrium if the
+support of $p$ lies among maximizers of $Aq$ and the support of
+$q$ among maximizers of $B^\top p$. At each deterministic $r$,
+almost surely the support sizes agree, all unused inequalities are
+strict, and each pair of supports admits at most one equilibrium.
+Indeed, a larger set of replies against a smaller support would
+give a rectangular Gaussian contrast system with a nonzero kernel.
+On equal sizes the two square contrast matrices are invertible
+almost surely. Unused scores have continuous conditional laws.
+This uses only marginal rank and independence across cells and
+includes $r=\pm1$. A support pair will be called a label.
+By existence \cite{nash} and enumeration, the exact count satisfies
+\[
+ 1\le N_n(r)\le\binom{2n}n\le4^n,\qquad
+ L_n(r)=n^{-1}\log N_n(r),\qquad a_n(r)=\mathbb E L_n(r).
+\]
+
+We use natural logarithms. When $r=-1$, the set of equilibria
+is the product of two convex optimal-strategy sets. Almost sure
+finiteness then gives $N_n(-1)=1$. At $r=1$ the two matrices
+coincide. Conditioning on one player's matrix leaves no randomness
+in the other's. The results below cover these singular laws as well
+as sequences approaching them at arbitrary speeds.
+
+\begin{theorem}[Concentration on the closed interval]\label{main:conc}
+For every $h>0$ there are positive constants $c,C,\nu$ depending
+only on $h$ such that for all $n\ge1$,
+\begin{align*}
+ \sup_{-1\le r\le1}\Pr\{L_n(r)-a_n(r)>h\}&\le C e^{-cn},\\
+ \sup_{-1\le r\le1}\Pr\{a_n(r)-L_n(r)>h\}&\le C e^{-c n^\nu}.
+\end{align*}
+For each deterministic sequence $r_n\in[-1,1]$, under any coupling
+across dimensions, $L_n(r_n)-a_n(r_n)\to0$ almost surely and in
+every finite $L^p$. If $\liminf_n a_n(r_n)>0$, then for each
+$1\le p<\infty$,
+\[
+ \|L_n(r_n)-a_n(r_n)\|_p=O(n^{-1/2}),
+\]
+where the constant may also depend on a positive lower bound for
+the means. In particular the variance is then $O(1/n)$.
+\end{theorem}
+\begin{proof}
+Fix $h>0$ and $0<\gamma<h/4$, and write $F=\log(e^{\gamma n}+N_n(r))$.
+Since $N_n(r)\ge1$, we have $0\le F/n-L_n(r)\le\gamma+n^{-1}\log2$,
+hence also $0\le\mathbb EF/n-a_n(r)\le\gamma+n^{-1}\log2$.
+Theorem~\ref{ep6:exp} gives the first tail estimate. For
+$n\ge4(\log2)/h$ the event $a_n(r)-L_n(r)>h$ implies
+$\mathbb EF-F>hn/2$, so \eqref{ep6:fulltail} with $z=h\sqrt n/2$
+bounds its probability by
+$C\exp\big(-c(h\sqrt n/2)^{\theta_0/(1+\theta_0)}\big)$. This is the
+second estimate with $\nu=\theta_0/(2(1+\theta_0))>0$, where
+$\theta_0$ is the exponent in \eqref{ep6:tail}; smaller $n$
+are absorbed in $C$. Both errors are summable in $n$, so
+Borel--Cantelli at rational thresholds gives the almost sure
+assertion along any deterministic sequence $r_n$, under any
+coupling across dimensions. Almost surely
+$1\le N_n(r)\le\binom{2n}n<4^n$, so $0\le L_n(r)\le\log4$ and
+$0\le a_n(r)\le\log4$; bounded convergence gives convergence in every
+finite $L^p$. The last assertion of
+Theorem~\ref{ep6:concentration}, which holds uniformly over all
+$(n,r)$ with $a_n(r)$ bounded below by a fixed positive constant,
+gives the quantitative bound along $r_n$.
+\end{proof}
+
+For $\tau>0$ write
+\[
+ b_n(\tau,r)=\frac{\log\mathbb E N_n(r)^\tau}{n\tau},
+ \qquad b_n(0,r)=a_n(r).
+\]
+In particular $b_n(1,r)=n^{-1}\log\mathbb E N_n(r)$. Throughout the paper the centering is $a_n(r)$. The
+difference between these functions has consequences for sampling
+games with a weight proportional to their number of equilibria.
+
+\begin{theorem}[Continuity and simultaneous upper deviations]\label{main:continuity}
+For every finite $T>0$ the functions $b_n$ are jointly
+equicontinuous on $[0,T]\times[-1,1]$. Couple all games at a
+given dimension by the same $X,Y$. Write $\mathcal U_n$ for
+the relatively open set of correlations at which all support
+systems are regular, as defined in Section~\ref{e6:sec}.
+For every $h>0$,
+\[
+ \Pr\left\{\sup_{r\in\mathcal U_n}
+ [L_n(r)-a_n(r)]>h\right\}\le C_h e^{-c_h n}.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{e6:main} proves the simultaneous assertion and
+equicontinuity at power zero. Corollary~\ref{e6:powers} gives
+joint equicontinuity, using the small-power estimate of
+Theorem~\ref{ep6:exp}.
+\end{proof}
+
+The order of quantifiers matters. The two tails in
+Theorem~\ref{main:conc} apply to a correlation specified before
+observing the game. The upper bound in Theorem~\ref{main:continuity}
+allows the choice of any regular correlation after observing both
+matrices. It supplies no simultaneous lower bound.
+
+\subsection{Related work and proof strategy}
+The model, with correlation $r$ between the two payoffs of each
+cell, is the one of Berg and Weigt \cite{bw} and Berg \cite{berg}.
+Using methods of statistical mechanics, Berg and Weigt computed the
+annealed (mean) number of equilibria and the properties of typical
+equilibria as functions of the correlation, and Berg computed the
+quenched entropy $\lim n^{-1}\mathbb E\log N_n$ by the replica
+method. Those calculations are not rigorous, and Berg assumed that
+the entropy is self-averaging, that is, that $L_n$ concentrates.
+Theorem~\ref{main:conc} proves this concentration around $a_n(r)$,
+uniformly in $r$; it does not prove that $a_n(r)$ converges.
+McLennan and Berg \cite{mb} determined the asymptotic expected
+count for independent payoffs. Rinott and Scarsini \cite{rinott}
+studied pure equilibria when the payoffs of a profile may be
+dependent, and Roberts \cite{roberts} pure equilibria of games with
+common payoffs. There are at most $n$ pure equilibria almost surely
+in our model. The logarithm of the total count can therefore have a
+positive linear scale only through mixed strategies.
+
+Our earlier texts on the typical count \cite{earlier}, on the second
+moment \cite{second} and on independent Gaussian payoffs
+\cite{gaussian} motivate the distinction between an average across
+games and an average of the logarithm; our text \cite{univ}, combined with the
+computer-assisted results of \cite{gaussian}, shows that the typical
+rate of \cite{gaussian} holds for independent
+payoffs from any absolutely continuous law with mean zero and
+variance one. Our companion text
+\cite{companion} proves pointwise growth bounds and the exponent of
+the mean (its Theorems~1 and~5) and studies the identification of
+the limiting rate. It also proves, by a different argument and
+uniformly for $|r|\le r_*<1$, concentration of $L_n(r)$ with
+inverse-power bounds of every order on both tails and an exponential
+upper tail (its Theorems~17 and~18), the comparison of the means at
+nearby dimensions (its Theorem~18) and equicontinuity of the means
+on compact subintervals of $(-1,1)$ (its Corollary~19). The present
+text gives such bounds uniformly on the closed interval $[-1,1]$,
+including identical payoffs, zero sum and sequences approaching
+either, with a stretched-exponential lower tail. We use the growth bounds of
+\cite{companion} only in the application at the end of
+Section~\ref{e6:sec}. The proofs of Theorems~\ref{main:conc}
+and~\ref{main:continuity} are independent of that text.
+
+\paragraph{Why a projection helps.}
+Changing an entry can create or remove many equilibria. Instead
+choose a random unit direction $v$ and replace the two independent
+input columns $Xv,Yv$. For a given equilibrium, two scalar tests
+make the rank-one changes nearly invisible to its strategy pair.
+Only a tiny proportion pass these tests. The same two restrictions
+reappear when the update is reversed. This is the reason the
+logarithmic change can have bounded moments.
+
+\paragraph{How the proof is organized.}
+Section~\ref{sec:tests} controls the number passing simultaneous
+Gaussian tests. Section~\ref{sec:margin6} shows that equilibria
+with dangerously small probabilities, slacks or singular values
+are scarce relative to the observed count plus a floor.
+Section~\ref{ep6:projection} performs the replacement, and
+Section~\ref{ep6:entropy} repeats the relevant one-sided bound under
+a change of law. It uses Claims~\ref{mg:forward}
+and~\ref{mg:reverse}, which are stated separately in
+Section~\ref{sec:margin6}.
+Section~\ref{s6:sec} gives comparisons across dimensions and, under
+a weighted extension that is only sketched there, across support
+sizes. To obtain continuity on a fixed
+correlation interval, Section~\ref{e6:sec} lets both strategies
+move while keeping their supports. The two ingredients are a lower
+bound for the conditional Jacobian and a set of feasible strategy
+changes of sufficient volume.
+
+\paragraph{Relation to the literature.}
+Several tools are standard. The variance bound \eqref{ep6:gap} is
+the Efron--Stein inequality \cite{efronstein,steele} applied in a
+random orthonormal basis, combined for $0<t<1$ with the
+Ornstein--Uhlenbeck (Hermite) form of the Gaussian Poincar\'e
+inequality; the moment bound \eqref{ep6:mom} is of the type proved
+by Boucheron, Bousquet, Lugosi and Massart \cite{bblm}. The rotation
+$Z\cos s+Z'\sin s$ in Lemma~\ref{ep:smallval} is the classical
+Gaussian interpolation. Formula \eqref{e6:rice} is a Kac--Rice
+formula for the zeros of a Gaussian field \cite{azaiswschebor}. In
+spin-glass theory the number of critical points is shown to
+concentrate by a second-moment argument where the typical and mean
+counts agree \cite{subag}; here they differ at every fixed $r>-1$ by
+Theorem~1 of \cite{companion}, so such an argument is not available,
+and the projection replacement takes its place. For random
+constraint satisfaction problems, concentration of the logarithm of
+the number of solutions was obtained by interpolation
+\cite{abbemontanari}. What is new here is the counting of survivors
+of the replacement in both directions, which makes the logarithmic
+change bounded in every $L^p$ although the count itself changes by
+large factors.
+
+\paragraph{Conventions.}
+Unsubscripted vector norms are Euclidean and matrix norms are
+operator norms. Positive constants $c,C$ may change from line to
+line. They are uniform in the correlation unless indicated otherwise.
+The symbols $X,Y$ and local scalar parameters in auxiliary arguments
+are defined anew there. A positive floor means that $e^{\gamma n}$
+is added to a count before taking its logarithm.
+\section{Small values of sums of Gaussian tests}\label{sec:tests}
+We will choose one Gaussian perturbation and test it against many
+equilibrium labels at once. Although the tests use the same random
+vector, most pairs of their supporting subspaces have a positive
+angle. The next lemma translates this separation into a lower-tail
+estimate for the number of labels passing the test. Frame dimensions
+may grow in the margin argument. Later, two-dimensional frames allow
+a bound at all intermediate thresholds.
+
+\begin{lemma}[Growing Gaussian tests]\label{ep:smallval}
+Fix $\gamma,\lambda>0$. Let $Z$ be a standard Gaussian vector of
+arbitrary finite dimension. Write $f(Z)=\sum_a w_a(V_a^\top Z)$
+where each $V_a$ is an orthonormal frame and $0\le w_a\le1$ is
+measurable. For each frame at most $e^{\gamma n/3}$ others, including
+itself, may fail $\|V_a^\top V_b\|_{\rm op}\le1-\lambda$. Suppose
+$\mathbb E f\ge e^{2\gamma n/3}$ and that the dimension of each frame
+plus the squared radius of a ball centered at zero containing the
+corresponding test is at most $n^{40\eta}$. For all sufficiently small
+fixed $\eta>0$ depending on $\lambda,\gamma$ and all large $n$,
+\[
+ \Pr\{f<e^{-\sqrt n}\mathbb E f\}\le e^{-n^{16\eta}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $W=f/\mathbb E f$,
+$X(s)=W(Z\cos s+Z'\sin s)$ for an independent copy $Z'$.
+Delete exceptional pairs from the kernel $\mathbb EX(0)X(s)$. On
+the real line this costs at most $e^{-\gamma n/3}$ since the second
+test is at most one. For the other pairs, the joint normal density
+has identity diagonal covariance blocks and off-diagonal block
+$\cos(s)V_a^\top V_b$. On a fixed strip about the real line the
+inverse has bounded norm and the absolute inverse square root of the
+determinant is at most the exponential of a constant times the total
+frame dimension. Choose the change from the real covariance smaller
+than $\lambda/2$ and take the analytic branch positive on the real
+line. The density divided by the two standard densities on the test
+balls has absolute value at most $\exp(C_\lambda n^{40\eta})$.
+Integration and summation give the same bound for the retained kernel.
+
+Write $A=n^{41\eta}$ and $u=\sqrt n$. The Fourier truncation $P$ of
+$X$ through degree $n$ obeys, on a smaller strip of half-width $a$,
+\[
+ \sup_{s\in\mathbb R}\mathbb E|X(s)-P(s)|^2\le e^{-c n},
+ \qquad \mathbb E\sup_{|\Im s|\le a}|P(s)|^2\le e^A .
+\]
+Indeed stationarity identifies the expected squared Fourier
+coefficients with those of the kernel. Shift the contour on the
+retained kernel and use the real error on the first $2n+1$ coefficients.
+For the first estimate subtract their sum from the kernel at zero.
+For the second sum their square roots with weights $e^{a|j|}$,
+taking $a$ small in terms of the strip and $\gamma$.
+
+For any fixed $C_0$, the probability of $X(0)\ge1/4$ and a circle
+fraction at least $e^{-C_0 A}$ with $X(s)\le e^{-u}$ is at most
+$e^{-c n^{1/4}}$. Indeed outside an exception of that order the strip
+supremum of $P$ is at most $\exp(n^{1/4})$ and its error is at most
+$e^{-u}$ at zero and off a circle fraction $\tfrac12 e^{-C_0 A}$,
+by Markov's inequality. Divide the circle into $J$ equal intervals
+of length $l<a/8$, with $J$ fixed. In one of them $|P|\le e^{-u/2}$
+on a fraction at least $q=\tfrac12 e^{-C_0 A}$. Whenever
+$|P|\le e^{-b}$ on such a fraction, choose $m=\lfloor b/(C_1 A)\rfloor$
+nodes separated by $lq/(3m)$ there by successive deletion.
+Lagrange interpolation on that interval and its successor gives
+\[
+ |P|\le m(6m/q)^m e^{-b}+\exp(n^{1/4})(2l/a)^m
+       \le \exp[-b/(2C_1 A)]
+\]
+for $C_1$ sufficiently large and $n^{1/3}\le b\le u$,
+by Cauchy's derivative estimate and the real interpolation remainder.
+Take $41\eta(J+2)<1/7$. Starting from $u/2$ the bound iterates
+around the circle and contradicts $X(0)\ge1/4$.
+
+Finally take $D=\lceil e^{10 A}\rceil$ independent copies $H_j$ of $Z$
+and set $Y(x)=W(\sum_j x_j H_j)$ on the unit sphere in dimension $D$.
+Write bars for normalized sphere averages. For fixed $x,y$ the Hermite
+expansion bounds $|\operatorname{Cov}(Y(x),Y(y))|$ by
+$|x\cdot y|\operatorname{Var}W$. Hence $\operatorname{Var}\bar Y
+\le 2e^A/\sqrt D$ and $\mathbb E\overline{Y^2}\le 2 e^A$.
+Outside probability $O(e^{-A})$, $\bar Y\ge1/2$ and
+$\overline{Y^2}\le e^{3 A}$, so at least $e^{-4 A}$ of the sphere has
+$Y\ge1/4$ by Cauchy--Schwarz. If a fraction at least $e^{-A}$
+has $Y\le e^{-u}$, draw a uniform orthonormal pair $(x,y)$.
+Given $x$, the expected low fraction on $x\cos s+y\sin s$ is
+at least $c e^{-A}/\sqrt D$, by the bound $C\sqrt D$ on the sphere's
+polar angle density. Thus the chance that the fraction is at least
+half this bound is at least half the bound. Requiring also a high
+starting point gives probability at least $e^{-12 A}$.
+Unconditionally the circle has the law of $X$. The preceding estimate
+with $C_0=8$ excludes this case outside probability
+$e^{12 A-c n^{1/4}}$. Averaging the low fraction proves the assertion.
+\end{proof}
+
+\begin{corollary}[Fixed frames at intermediate thresholds]\label{lem:intermediate}
+Let $Z$ be standard Gaussian and
+$f(Z)=\sum_\ell w_\ell(V_\ell^\top Z)$ with orthonormal frames of
+bounded dimension and $0\le w_\ell\le1$ supported in a fixed
+ball. Suppose $\mathbb E f\ge e^{2\gamma n/3}$ and for each frame
+all but at most $e^{\gamma n/3}$ others have cross projection norm
+at most $1-\lambda$ for a fixed $\lambda>0$. Then there are
+$0<\theta_1<1$ and $u_0,c,C>0$, depending only on $\gamma$,
+$\lambda$ and the bounds on the frame dimensions and the radius,
+such that for all $n\ge1$ and all $u_0\le u\le\sqrt n$,
+\begin{equation}\label{ep6:small}
+ \Pr\{ f<e^{-u}\mathbb E f\}\le C\exp(-c u^{\theta_1}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{ep:smallval} with the following parameter changes.
+The good-pair kernel is bounded by a constant on a fixed strip
+by the fixed radii and dimensions. In the circle proof replace
+the parameter $A$ there by $u^{\theta_1}$, the strip supremum cutoff
+by $\exp(\sqrt u)$ and the initial low threshold by $e^{-u}$.
+The real Fourier truncation error is exponentially small in $n$,
+so it remains negligible at these thresholds. If $J$ is the
+fixed number of circle intervals in that proof, take
+$\theta_1(J+2)<1/8$. Starting with exponent $u/2$, each interpolation
+loses at most a factor $C_1 u^{\theta_1}$ in the exponent. The exponent
+stays above $u^{3/4}$, so the derivative remainder with the indicated
+strip cutoff obeys the same estimate. This gives circle failure
+$O(e^{-c\sqrt u})$ for low fraction at least $e^{-8u^{\theta_1}}$.
+Using $\lceil\exp(10u^{\theta_1})\rceil$ independent Gaussian vectors
+in the final sphere averaging of that lemma gives
+\eqref{ep6:small}.
+\end{proof}
+\section{Relative margins uniform in correlation}\label{sec:margin6}
+
+For an equilibrium with supports $I,J$ of size $k$ let $p,q$ denote
+the probability strategies. Use the same symbols for their restrictions
+and their extensions by zero. On either support $P$ projects off the
+constant. The two matrices
+\[
+ C_A=P A_{IJ}P,\qquad C_B=P B_{IJ}P
+\]
+act between the $(k-1)$-dimensional contrast spaces. The interior
+margins of this label are its positive probabilities and the least
+singular values of $C_A,C_B$ on these spaces. Omit the singular
+value tests for $k=1$. Exterior margins are the slacks
+$p^\top Aq-(Aq)_i$ for $i\notin I$ and
+$p^\top Bq-(B^\top p)_j$ for $j\notin J$.
+
+\begin{theorem}\label{ep6:margin}
+Fix $\gamma,\delta>0$. There is $\eta_0>0$ depending on
+$\gamma,\delta$ such that for every fixed $0<\eta\le\eta_0$, writing
+$D=n^{1-\eta}$ and $Q=e^{\gamma n}+N_n(r)$, there are $c,C>0$
+depending only on $\gamma,\delta,\eta$ such that for all $n\ge1$
+and all $-1\le r\le1$, except with probability at most
+$C\exp(-c\,n^{9\eta})$, at most $Qe^{-D/8}$ equilibria of size at least $\delta n$ have
+any margin smaller than $e^{-D}$.
+\end{theorem}
+
+The denominator uses the observed count. An estimate relative to the
+mean count would allow a typical game to lose all its labels under
+a small perturbation. We compare each game to a nearby one by
+resampling a small set of rows. A very small interior margin is
+unlikely in the reverse experiment, so it suffices to retain enough
+of the corresponding labels in the forward experiment. The forward
+test must work even when the original active matrix is arbitrarily
+ill-conditioned.
+
+\subsection{The plane after withholding rows}
+
+Decrease $\delta$ so that there are at most $e^{\gamma n/4}$
+pairs of supports of size below $\delta n$ for all large $n$.
+Call the remaining labels large. A label here denotes a support
+pair, which can be tested for the equilibrium property. Its
+two active tie equations have unique solutions with sum one
+almost surely even before testing their signs.
+
+For a large label, fix a set $T$ of $t=o(n)$ rows, let $R=T\cap I$ and write $E$ for
+the insertion of the $R$ coordinates into $I$. Put $C=C_A$.
+The space on $J$ giving constant row scores on $I\setminus T$ is
+\begin{equation}\label{eq:plane6}
+ \mathcal V_{I,J,T}=\operatorname{span}\{q,C^{-1}PE\}.
+\end{equation}
+Indeed the indicated vectors qualify. The $|R|$ columns of
+$C^{-1}PE$ are independent contrasts since $R\ne I$, and $q$
+sums to one. The dimension is $1+|R|$ almost surely by Gaussian
+rank. A perturbation of the rows in $T$ therefore determines the new
+$q'$ through the projections of those rows on this plane alone.
+
+\begin{lemma}\label{lem:sep6}
+For $t\le n^{1/4}$, except with probability $e^{-\Omega(n)}$,
+simultaneously over $T$, orthonormal frames for the planes in
+\eqref{eq:plane6}, extended by zero, have cross projection norm
+at most $1-\lambda$ for some fixed $\lambda>0$, except for at most
+$e^{\gamma n/4}$ other large labels per label. The same holds
+after interchanging the players and, simultaneously, in all
+rectangular subgames obtained by deleting at most $n^{1/4}$ actions,
+with thresholds, floors and the size cutoff $\delta n$ referring to
+the original $n$. Each assertion involves a
+single payoff matrix, which is standard Gaussian for every $r$, so
+the probability bound is uniform in $-1\le r\le1$. At a large equilibrium the
+two unit strategy directions have overlap bounded below by a fixed
+positive constant with their respective normalized active constants.
+\end{lemma}
+\begin{proof}
+Choose $a=\lceil d n\rceil$ with $0<d<\delta/4$ sufficiently small.
+At fixed $I,J,T$ the plane is the kernel of a standard Gaussian
+matrix with $|I\setminus T|-1$ rows in orthonormal row contrasts.
+It is thus uniformly oriented on $J$. Every unit vector in this
+plane has norm at least $\xi>0$ on each subset of $a$ columns of $J$
+with the stated simultaneous probability. For a fixed unit coefficient
+vector in a Haar orthonormal basis, use a normalized Gaussian on
+$J$, discard lengths above $C_0\sqrt n$ and bound the remaining
+probability of norm below $2\xi$ on the subset by $(C_d\xi)^a$.
+A net of mesh $\xi$ on the coefficient sphere has size $\exp(o(n))$.
+Likewise every $a$ rows outside $I$ give scores of contrast norm at
+least $\xi'\sqrt n$ on every such unit vector. These rows are
+independent of the plane, so use a Gaussian ball in $a-1$ dimensions
+and a fine fixed mesh, with $\|A\|\le C_0\sqrt n$ by Gaussian
+sphere nets. Taking $C_0$ large, then $\xi,\xi'$ sufficiently small,
+permits the union over all labels, subsets and row choices.
+In particular all but fewer than $a$ coordinates on each support
+have magnitude at least $\xi/\sqrt n$ for its unit direction.
+Positivity gives the asserted overlap, using the transposed
+argument for the other player.
+
+If two planes contain sufficiently close unit vectors, their
+column set differences in both directions have size less than $a$.
+Their row differences have size less than $a+t$, since outside
+$T$ the first vector gives constant scores on its own rows,
+whereas the second has large contrast on any $a$ of those rows
+outside its support. The operator norm bound applies to the
+difference. There are at most
+$(\sum_{j\le a+t}\binom nj)^4\le e^{\gamma n/4}$ such neighbors
+for $d$ small. Allowing either orientation of the vectors proves
+the cross projection claim.
+For a rectangular subgame with at most $n^{1/4}$ deleted actions the
+same argument applies to its Gaussian submatrices with the same
+constants, and the union over the $\exp(O(n^{1/4}\log n))$ such
+subgames is absorbed in the failure probability $e^{-\Omega(n)}$.
+The estimates \eqref{mg:geometry} and the spread estimate below hold
+in these subgames in the same way.
+\end{proof}
+
+\subsection{Two ways to perturb the game}
+
+We prove Theorem~\ref{ep6:margin} first for the interior margins
+of $q,C_A$. For $p,C_B$ we will exchange the players. Throughout
+the proof subgames use the original $n$ in thresholds and floors.
+Set
+\[
+ \sigma=\sqrt{1-r^2},\qquad
+ \theta=\begin{cases}
+ \eta,&\sigma\ge \exp(-n^{1-8\eta}/4),\\
+ 10\eta,&\sigma<\exp(-n^{1-8\eta}/4).
+ \end{cases}
+\]
+Write
+\[
+ b=n^{-8\theta},\quad c=n^{-12\theta},\quad
+ s=e^{-bn},\quad t=\lceil n^{9\theta}\rceil,\quad D_*=n^{1-\theta}.
+\]
+In particular $D_*\le D$. From here to the end of this section $b$ and $c$ denote these
+two powers of $n$, not generic constants. Take $\eta$ small enough that
+$10\eta<1/200$ and Lemma~\ref{ep:smallval} applies with exponent
+$\theta$ for the fixed separation constants below. Choose a uniform
+$t$-subset $T$ of the available rows independently of the game.
+In either experiment let $Z$ be an independent standard Gaussian
+array on those rows.
+
+\paragraph{One-sided move.}
+If $\theta=\eta$, hold $B$ fixed and write
+$A=rB+\sigma G$ with $G$ independent standard Gaussian.
+Replace $G_T$ by $\sqrt{1-(s/\sigma)^2}G_T+(s/\sigma)Z$.
+The old and new games are exchangeable. The change to $A_T$ is
+$sH$, where $H=Z-(s/\sigma)G_T/(1+\sqrt{1-(s/\sigma)^2})$.
+For a fixed label the strategy $p$ and its column tests are unchanged.
+
+\paragraph{Coupled move.}
+If $\theta=10\eta$, write $B=rA+\sigma Y$ and hold $Y$ fixed.
+Replace $A_T$ by $\sqrt{1-s^2}A_T+sZ$. Again the games are
+exchangeable. The change is $sH$ in $A_T$ and $rsH$ in $B_T$,
+where $H=Z-sA_T/(1+\sqrt{1-s^2})$. On the event that the
+Gaussian input norms are at most $C_0\sqrt n$,
+\begin{equation}\label{mg:nearness}
+ \|\operatorname{sgn}(r)B-A\|+1-|r|\le e^{-5D_*}.
+\end{equation}
+This follows since $n^{1-8\eta}/D_*=n^{2\eta}$.
+We will multiply the second payoff by $\operatorname{sgn}(r)$ only
+in its active equalities. All inequalities use the true payoffs.
+
+In both cases the conditional shift of $H$ from $Z$ is at most
+$n^2 e^{-3bn/4}$ in Frobenius norm on the input norm event.
+On any polynomial ball of projections the density ratio thus
+differs from one by $o(1)$ uniformly. We can separately require
+$\|H\|\le n^2$ with conditional failure $e^{-\Omega(n)}$.
+Here and below matrix norms are operator norms unless otherwise
+specified. In reverse, given the updated inputs and $T$, the old
+rows of $A$ in $T$ have independent Gaussian components of
+standard deviation $s$ in every entry. This statement remains
+valid in the coupled move at $\sigma=0$.
+
+
+\subsection{Small coordinates and singular directions}
+
+Use the singular decomposition of $C$ on contrasts. Write $U,V$
+for the left and right orthonormal frames of the $m$ singular
+values at most $e^{-cn}$ and $\Sigma$ for their diagonal matrix.
+Extend the inverse $K$ on the remaining singular spaces by zero,
+also on constants. Then
+\[
+ C^{-1}=K+V\Sigma^{-1}U^\top,\qquad \|K\|\le e^{cn}.
+\]
+Let $\mathcal X,\mathcal Y$ denote the active indices where
+$p_i,q_j$, respectively, are below $e^{-bn/2}$. Call a label
+eligible when all its exterior margins exceed $e^{-bn/2}$.
+
+Except with probability $e^{-\Omega(n)}$, simultaneously on
+the large equilibrium labels,
+\begin{equation}\label{mg:geometry}
+ m\le C_1 c^{-1/2},\qquad
+ |\mathcal X|+|\mathcal Y|\le C_1/b,\qquad
+ \|p\|+\|q\|\le C_1/\sqrt n .
+\end{equation}
+There are also at most $C_1/b$ exterior margins below $e^{-bn/2}$
+per label. To prove the first assertion, $C$ in orthonormal
+contrast bases is a standard Gaussian square. If it has at least
+$h$ small singular values, select $h$ rows of their right
+$h$-frame giving the largest absolute minor. By Cramer's rule
+every row of the frame is a linear combination of the selected
+rows with coefficients bounded by one. Hence the inverse minor
+has norm at most $n$, since the frame is an isometry. Project
+the selected $h$ columns of $C$ off the others. Their projected
+operator norm is at most $n e^{-cn}$ by the singular relations.
+For fixed indices the projected matrix has $h^2$ independent
+standard normal entries in an orthonormal basis given the other
+columns. The probability is at most $(C_2 n e^{-cn})^{h^2}$.
+Use $h=\lceil C_3 c^{-1/2}\rceil$ and sum over choices.
+
+Each unit strategy is marginally a Haar line before testing
+positivity. Represent it by normalizing a Gaussian vector of
+length at most $C_3\sqrt n$ off an exponentially small exception.
+If $h$ specified probabilities are below the cutoff, the associated
+Gaussian entries have magnitude at most $C_3 n e^{-bn/2}$ since
+each strategy has norm at least $1/\sqrt n$. For $h$ specified
+exterior slacks in the cutoff interval the probability is at most
+$(C_2\sqrt n e^{-bn/2})^h$ by conditioning on the active
+matrices and using disjoint fresh cells. Use $h=\lceil C_3/b\rceil$
+and take $C_3$ large enough for all these bounds to absorb the
+exponentially many choices. The last assertion of
+\eqref{mg:geometry} follows from Lemma~\ref{lem:sep6} and
+the normalization of probabilities.
+
+\paragraph{Two spaces for the perturbation.}
+For $R=I\cap T$ and its insertion $E$ use
+\begin{align}
+ \mathcal L&=\operatorname{span}\{p,U,K^\top e_j\ (j\in\mathcal Y)\},
+ \nonumber\\
+ \mathcal R&=\operatorname{span}\{\mathbf1_J,q,V,
+                 K e_i\ (i\in\mathcal X\cup R)\}. \label{mg:spaces}
+\end{align}
+Here $e_i,e_j$ are coordinate vectors. The space $\mathcal R$
+contains \eqref{eq:plane6}. Except with probability $e^{-\Omega(n)}$,
+every unit vector in either space has norm at least $\xi>0$ on
+each subset of $a=\lceil dn\rceil$ coordinates on its support side,
+decreasing $\xi$ if necessary. This holds for every $R$ of size at
+most $t$. Indeed prescribe $\mathcal X,\mathcal Y,R$ and the
+number $m$ of least singular directions within the indicated
+bounds \emph{before} applying the tests. The spaces enlarged by
+their respective constants are invariant in law under orthogonal
+changes fixing the constant. This uses simultaneous left or right
+rotations of the active pair of Gaussian matrices and the
+equivariance of the tie solutions before sign testing. The
+contrast parts are therefore Haar given their dimensions,
+which are $O(n^{9\theta})$.
+
+For a fixed unit coefficient vector in a basis consisting of the
+normalized constant and a Haar contrast frame, a contrast
+coefficient norm below $\sqrt d/4$ gives norm at least $\sqrt d/2$
+on any such subset. Otherwise project the restriction off the
+subset constant. In the normalized Gaussian representation,
+discard lengths above $C_3\sqrt n$. A norm below $2\xi$ now
+requires a Gaussian ball in $a-1$ dimensions of radius
+$8\xi C_3\sqrt{n/d}$. Its probability is at most
+$(C_d\xi)^{a-1}$. A net of mesh $\xi$ costs $\exp(o(n))$,
+so the asserted estimate follows by a union bound.
+
+\paragraph{Which tests need separation.}
+In the one-sided move it will be enough to decide survival of the
+new active strategy $q'$ on \eqref{eq:plane6}. We use the larger
+space $\mathcal R$ only to estimate a probability for that plane.
+The coupled move requires tests on $\mathcal R$ itself. To see
+separation for this move, pad the spaces by zero outside $J$.
+Column sets differing by at least $a$ in either direction give
+cross projection norm bounded away from one by the preceding
+spread estimate.
+
+For fixed $J$ the number of equilibrium labels in the coupled case
+is at most $\exp(O(b^{-1}\log n))$ on the good geometry.
+Write $v=p^\top A q$. The scores against $q$ are all at most $v$.
+On $J$, $p^\top A$ differs entrywise from $v$ by at most
+$2e^{-5D_*}$ by \eqref{mg:nearness} and the column ties.
+For another label $(\widetilde p,\widetilde q)$ with the same $J$,
+the two crossed averages therefore imply
+\[
+ |v-\widetilde v|\le 2e^{-5D_*},\qquad
+ 0\le v-\widetilde p^\top A q\le4e^{-5D_*}.
+\]
+Each added row of the other label has either first-label slack
+or second-label probability below $e^{-bn/2}$ since
+$4e^{-5D_*}<e^{-bn}$. There are only $O(1/b)$ such rows.
+Counting possible row sets proves the multiplicity bound.
+Thus each frame has at most
+$\exp(O(b^{-1}\log n))(\sum_{j\le a}\binom nj)^2\le e^{\gamma n/3}$
+exceptional partners for $d$ sufficiently small.
+
+\paragraph{Coverage by the random rows.}
+Call the label covered if
+\begin{equation}\label{mg:coverage}
+ \|E^\top l\|\ge\frac{\xi}{2\sqrt n}\|l\|
+                      \qquad(l\in\mathcal L).
+\end{equation}
+For a fixed large equilibrium on the good geometry the conditional
+probability of failing coverage is $e^{-\Omega(t)}$ over $T$.
+Indeed each unit vector of $\mathcal L$ has at least $k-a$
+coordinates of magnitude at least $\xi/\sqrt n$. Sample without
+replacement and use a net of mesh $\xi/(2\sqrt n)$ costing
+$\exp(O(n^{8\theta}\log n))$ since $\mathcal L$ has dimension
+$O(n^{8\theta})$. Markov on the missed fraction shows that at
+least half of any specified nonempty collection are covered,
+with the same failure bound. The collection is fixed given the
+old game, before choosing $T$.
+
+
+\subsection{Forcing the active probabilities to stay positive}
+
+Fix the old game on the good geometry, the sampled $T$ and a
+covered eligible large equilibrium. We construct a sufficient test
+for retaining this label, subject to $\|H\|\le n^2$. The test uses
+only the projections of the fresh rows of $Z$ on the space indicated
+above for the appropriate move. The combined norm of the tested
+projections is at most $n^{11\theta}$ and the conditional probability
+is at least $e^{-D_*/100}$. The bound on $\|H\|$ will be imposed
+only after counting tests.
+
+\paragraph{Solving the contrast equations.}
+Temporarily restrict $H$ to $R,J$ and put
+$p_R=E^\top p$, $U_R=E^\top U$. Seek $q'=q+sg$ with $g$
+a contrast. Also introduce an auxiliary contrast $f$ solving
+\[
+ Cg=-PEH(q+sg),\qquad C^\top f=-PH^\top(p_R+sE^\top f).
+\]
+The first equation is exact. The second will approximate the
+increment of $p$ in the coupled move. In the one-sided move
+we can still use this auxiliary equation in a sufficient event,
+even though $p$ then stays fixed. Define
+\[
+ W=HV,\qquad B_0=\mathrm{Id}+sHKE,\qquad
+ M=\Sigma+sU_R^\top B_0^{-1}W .
+\]
+With the indicated inverses, the solutions are
+\begin{align}
+ M w&=-U_R^\top B_0^{-1}Hq,&
+ z&=B_0^{-1}(Hq+sWw),&g&=-KEz+Vw,\nonumber\\
+ M^\top h&=-W^\top B_0^{-\top}p_R,&
+ u&=B_0^{-\top}(p_R+sU_R h),& f&=-K^\top H^\top u+Uh .
+ \label{mg:woodbury}
+\end{align}
+Indeed $z=H(q+sg)$ and $u=E^\top(p+s f)$. Resolve first on
+the strong singular spaces, then on the weak ones, obtaining
+$\Sigma w=-U_R^\top z$ and $\Sigma h=-W^\top u$.
+The homogeneous system gives uniqueness. With $m=0$ omit all
+weak equations and restrictions.
+
+\paragraph{Choosing the target increments.}
+Put
+\[
+ f_*=n^{-20}P\mathbf1_{\mathcal X},\qquad
+ g_*=n^{-20}P\mathbf1_{\mathcal Y},\qquad
+ \bar h=U^\top f_*,\qquad \bar w=V^\top g_* .
+\]
+By \eqref{mg:coverage} there is a vector $\bar z$ of norm at most
+$n^{-16}$ with $l^\top E\bar z=-l^\top Cg_*$ on $\mathcal L$,
+since the required right inverse has norm at most $2\sqrt n/\xi$.
+Thus $U_R^\top\bar z=-\Sigma\bar w$ and
+$-KE\bar z+V\bar w$ agrees with $g_*$ on $\mathcal Y$.
+Also $[U_R,p_R]$ has least singular value at least $n^{-2}$.
+Before restriction its least singular value is at least a constant
+times $n^{-1/2}$ by the constant component of $p$, since
+$\|p\|\le1$. Now use \eqref{mg:coverage}.
+Consequently there is a matrix $W_*$ of Frobenius norm at most
+$n^{-3}$ with
+$U_R^\top W_*=n^{-6}\mathrm{Id}$ and $p_R^\top W_*=0$.
+
+\paragraph{Gaussian costs.}
+For the probability calculation work on the projections on
+$\mathcal R$ in both cases. We may first take $H$ standard Gaussian
+by the shift bound on the test ball. Within $\mathcal R$ the
+projections of $H_0=H(P-VV^\top)$, $W=HV$ and
+$H\mathbf1_J/\sqrt k$ are independent. Here $H_0$ is used only
+on the tested subspace. All matrix tolerances in the three steps
+below are Frobenius tolerances.
+\begin{enumerate}
+\item On $\mathcal A=\operatorname{span}\{K e_i:i\in\mathcal X\}$
+require the projections of $H_0^\top p_R$ and $-C^\top f_*$
+to agree to within $e^{-2cn}$. The standard deviation on this space
+is $\|p_R\|\ge n^{-2}$ and the standardized center has norm at
+most one. Bound the combined tested norm of $H_0$ by $n^{10\theta}$.
+This last condition costs at most a factor two since the remaining
+orthogonal coordinates stay standard and there are $O(n^{18\theta})$
+coordinates in all. The negative log cost is at most
+$2cn|\mathcal X|+O(n^{18\theta}\log n)$. Now $B_0$ is fixed
+with $\|B_0-\mathrm{Id}\|\le s n^2e^{cn}$.
+
+\item Require
+\[
+ \|W-W_*\|\le n^{-12},\qquad
+ \|W^\top B_0^{-\top}(p_R+sU_R\bar h)+\Sigma\bar h\|
+                         \le s n^{-100}.
+\]
+The vector multiplying $W^\top$ has norm at least $n^{-2}/2$.
+The residual at $W_*$ is smaller than every inverse power of $n$
+by the bounds on $\|\Sigma\|$ and $\|B_0-\mathrm{Id}\|$.
+A center within $n^{-13}$ of $W_*$ therefore makes the residual
+zero. Take combined radius $s n^{-101}$ on the $m$ orthogonal
+scalar projections in this restriction and $n^{-14}$ on the
+remaining coordinates about that center. The negative log cost
+is at most $bnm+O(n^{18\theta}\log n)$.
+Since $\|U_R^\top B_0^{-1}W-n^{-6}\mathrm{Id}\|\le 2n^{-12}$
+and $\Sigma$ is nonnegative diagonal, $\|M^{-1}\|\le2n^6/s$.
+Consequently $\|h-\bar h\|\le2n^{-94}$.
+
+\item With $z_*=B_0^{-1}(Hq+sW\bar w)$ require
+\[
+ \|z_*-\bar z\|\le e^{-2cn},\qquad
+ \|U_R^\top(z_*-\bar z)\|\le s n^{-100}.
+\]
+The free vector $H\mathbf1_J/\sqrt k$ enters $Hq$ with coefficient
+$1/\sqrt k$. Its center giving $z_*=\bar z$ has norm
+$O(n^{10\theta})$ by $\|q\|=O(n^{-1/2})$.
+In $z_*$ coordinates use radii $s n^{-101}$ on the span of $U_R$
+and $e^{-2cn}/2$ on the orthogonal complement. The map back to
+the free vector has singular values between $\sqrt k/2$ and
+$2\sqrt k$. The negative log cost is at most
+$bnm+2cnt+O(n^{20\theta}+n^{18\theta}\log n)$.
+Since $M(w-\bar w)=-U_R^\top(z_*-\bar z)$ we obtain
+$\|w-\bar w\|\le2n^{-94}$ and $\|z-\bar z\|\le2e^{-2cn}$.
+\end{enumerate}
+These probability bounds follow from the ball volumes times the
+minimum Gaussian densities, using volume at least $(2u/\sqrt j)^j$
+for radius $u$ in dimension $j$. Their total cost is $o(D_*)$
+because $bm=O(n^{-2\theta})$, $ct=O(n^{-3\theta})$ and
+$c|\mathcal X|=O(n^{-4\theta})$. Bound any remaining projections
+on $T\setminus R$ by $n^{10\theta}$ in combined norm at another
+factor of at most two. The complete tested projection of $Z$
+has norm at most $n^{11\theta}$, including the tiny shift.
+
+\paragraph{Verification for both moves.}
+On $\|H\|\le n^2$, \eqref{mg:woodbury} gives
+$\|u-p_R\|\le s n^4 e^{cn}$. For $i\in\mathcal X$ the first
+restriction and projection on the strong left space by
+$K^\top C^\top$ give
+\[
+ |f_i-(f_*)_i|\le 2n^{-94}+e^{-cn}+s n^6 e^{2cn}.
+\]
+For $j\in\mathcal Y$ we similarly have
+$|g_j-(g_*)_j|\le2n^{-94}+2e^{-cn}$. The positive targets on these
+sets are at least $n^{-20}/2$. Moreover $\|f\|+\|g\|\le n^5 e^{cn}$.
+The bound on $g$ and its positive increments hold already on the
+tested projections, since the first line of \eqref{mg:woodbury}
+uses only those projections.
+
+For the one-sided move use as the actual test that the projections
+on \eqref{eq:plane6} have combined norm at most $n^{11\theta}$,
+that $q'$ exists uniquely, is strictly positive on $J$, and
+$\|q'-q\|\le n^5s e^{cn}$. The event constructed on the enlarged
+space implies this test, whose decision needs only the smaller
+space. For the coupled move use the three restrictions above,
+including the combined radius bound on all the tested projections
+of $Z$ on $\mathcal R$.
+To justify the approximation of $p$, put
+$\widehat B=\operatorname{sgn}(r)B$ and $\rho=|r|$. The actual
+increment $f'$ of $p$ satisfies
+\[
+ [P\widehat B_{IJ}P+\rho sPEHP]^\top f'=-\rho P H^\top p_R .
+\]
+The inverse of $C+sPEHP$ on contrasts has norm at most
+$n^{O(1)}/s$ on the tests and the norm event. Indeed for right
+side $y$ the solution is $K(y-sEz)+Vw$ with
+\[
+ z=B_0^{-1}(HK y+Ww),\qquad
+ M w=U^\top y-sU_R^\top B_0^{-1}HK y .
+\]
+Use $\|M^{-1}\|\le 2n^6/s$, $\|B_0^{-1}\|\le2$ and $s e^{cn}=o(1)$.
+By \eqref{mg:nearness} the inverse for $f'$ has at most twice
+this bound. Subtracting the two equations and using the bound
+on $f$ gives $\|f'-f\|\le e^{-3D_*}$ for large $n$.
+This preserves the positive increments. In both moves the remaining
+active probabilities and all unused slacks change by at most
+$n^{O(1)}s e^{cn}=o(e^{-bn/2})$. They retain their strict signs.
+This proves the test assertion for every covered eligible label.
+
+
+\subsection{Forward and reverse counting}
+
+The proof of Theorem~\ref{ep6:margin} rests on two claims about one
+perturbation, a forward retention estimate and a reverse per-label
+bound. Section~\ref{ep6:entropy} uses them again. Both concern a
+fixed rectangular subgame obtained from the game by $O(1/b)$
+deletions; the update acts on its rows in $T$ as in either move
+above, and the regime (one-sided or coupled) is chosen from the
+deterministic $r$. Call the old inputs good if their Gaussian norms
+are at most $C_0\sqrt n$ and they satisfy \eqref{mg:geometry}, the
+spread estimate for $\mathcal L$ and $\mathcal R$ for every $R$ with
+$|R|\le t$, and the separation of Lemma~\ref{lem:sep6}, hence also
+\eqref{mg:nearness} in the coupled move and the multiplicity bound
+above.
+
+\begin{claim}[Forward retention]\label{mg:forward}
+Let $n$ be large depending on $\gamma,\delta,\eta$, and fix a
+rectangle as above and good old inputs. For every collection of at
+least $e^{3\gamma n/4}$ eligible large equilibrium labels of the
+rectangle that is a function of the old game alone, with conditional
+probability at least $1-e^{-\Omega(t)}$ over $T$ and $Z$, at least
+an $e^{-D_*/50}$ fraction of the collection are covered and remain
+equilibrium labels of the updated rectangle. The constants do not
+depend on $r$.
+\end{claim}
+\begin{proof}
+Every step below is conditional on the old game and uses only the
+listed properties of it. At least half of the collection are
+covered except with probability $e^{-\Omega(t)}$ over $T$, by the
+coverage estimate. For such a $T$ apply
+Lemma~\ref{ep:smallval} with exponent $\theta$ to the tests of
+those covered labels; they depend only on $Z$. Their frames are
+direct sums over $T$ of frames for \eqref{eq:plane6} or
+$\mathcal R$, so the cross projection norms are unchanged. The
+dimensions are $O(n^{18\theta})$, the squared radii at most
+$n^{22\theta}$, and the sum of probabilities is at least
+$e^{2\gamma n/3}$. Applying the norm bound $\|H\|\le n^2$ after
+this estimate shows that at least an $e^{-D_*/50}$ fraction of the
+original collection survive as covered labels, with conditional
+failure $e^{-\Omega(t)}$.
+\end{proof}
+
+\begin{claim}[Reverse per-label bound]\label{mg:reverse}
+In the joint law of the old game, the set $T$ and the updated game,
+in either move and for every value of the updated inputs and of $T$,
+the following holds for each large support pair $(I,J)$ of the
+rectangle. Conditionally on the updated inputs and $T$, the
+probability that in the old game $(I,J)$ is a covered equilibrium
+label, the old inputs are good, and $q_j<e^{-D}$ for some $j\in J$
+or the least singular value of $C_A$ on contrasts is below
+$e^{-D}$, is at most $n^{O(1)}e^{-D}/s$. The $O(1)$ does not depend
+on $r$, on the updated inputs or on $T$.
+\end{claim}
+\begin{proof}
+We impose the old-game requirements as events, without conditioning
+on them. Recall that, given the updated inputs and $T$, the old rows
+of $A$ in $T$ are fixed vectors plus $s$ times independent standard
+Gaussian arrays, in both moves.
+
+If the old least singular value was below $e^{-D}$, its unit
+left vector lies in $\mathcal L$ and by \eqref{mg:coverage}
+has magnitude at least $n^{-2}$ at some $\ell\in R$. Subtract a
+fixed active row outside $R$ from every other active row and
+project the differences onto column contrasts. Take a unit
+normal in that contrast space to all these differences except
+the one at $\ell$. Since the left vector sums to zero, the
+singular relation forces the remaining difference to have
+projection of magnitude at most $n^2e^{-D}$ on this normal.
+Conditional on the other rows, that projection is Gaussian of
+standard deviation $s$.
+
+If $q_j<e^{-D}$, then $j\in\mathcal Y$, so
+$C^{-\top}Pe_j\in\mathcal L$ with norm at least
+$\|Pe_j\|/\|C\|$. By coverage some coordinate $\ell\in R$
+has magnitude at least $n^{-3}$. Conditional on the other
+coordinates, $q_j$ is affine in the component of row $\ell$
+along $\mathbf1_J/\sqrt k$. This component leaves $C$ unchanged
+and has slope in the formula for $q_j$ equal to
+$-e_j^\top C^{-1}Pe_\ell/\sqrt k$. Again the free component
+has standard deviation $s$. Taking the union over possible
+$\ell,j$, the two estimates give the asserted upper bound
+$n^{O(1)}e^{-D}/s$. Nothing in these bounds depends on $r$, also
+at $\sigma=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ep6:margin}]
+Work first in a fixed rectangle with $O(1/b)$ deletions, denoting
+its floored count also by $Q$. Condition on good old inputs.
+We will use Claim~\ref{mg:forward} for all eligible large labels and
+then for the subcollection with a bad $q$ or $C_A$ margin.
+
+\paragraph{Adding an action.}
+Let $Q_-$ denote the floored count before adding a single action
+to a subgame, and $Q_+$ the count afterwards. When
+$Q_-\le 2e^{\gamma n}$ the floor gives $Q_+\ge Q_-/2$.
+Otherwise a fixed positive fraction of $Q_-$ consists of large
+labels. For a row addition, each such label survives if the
+new row's projection along $q/\|q\|$ falls between one and two
+units below its unit-direction tie. These unit ties are bounded by
+$\|A\|/\sqrt k\le C_0/\sqrt\delta$, since the tie is the average of
+the $k$ active scores. Given the subgame each interval thus
+has probability bounded below on the norm event. The directions
+satisfy Lemma~\ref{lem:sep6} with $T$ empty. Lemma~\ref{ep:smallval}
+gives $Q_-\le Q_+\exp(\sqrt n+O(1))$ off an exception of
+probability $e^{-\Omega(n^{16\theta})}$. Column additions use
+the transposed argument. Summing over all subgames obtained by
+at most $C_1/b+2$ deletions and all single additions costs
+$\exp(O(n^{8\theta}\log n))$. Consequently each subgame count
+is at most the full floored count times $\exp(O(\sqrt n/b))$.
+
+For an added action the slack at a fixed smaller-game equilibrium
+has conditional density bounded by $\sqrt{n/(2\pi)}$, since the
+opponent's strategy norm is at least $1/\sqrt n$.
+For $z=e^{-bn/2}$ or $e^{-D}$ the expected fraction of $Q_-$
+with new slack in $[0,z]$ is at most $\sqrt{n/(2\pi)}z$.
+Markov's inequality at $z^{3/4}$, the addition estimate and a
+union over actions show that in each rectangle at most
+$Qz^{1/2}$ labels have any exterior margin this small.
+The simultaneous failure probability is $e^{-\Omega(t)}$ or
+smaller since $bn\gg t\gg n^{8\theta}\log n$.
+
+\paragraph{Comparing the two counts.}
+Let $Q'$ refer to the updated rectangle. If $Q>2e^{\gamma n}$,
+a fixed fraction of $Q$ consists of eligible large equilibria.
+Claim~\ref{mg:forward}, applied to all eligible large labels, then
+gives $Q'\ge Qe^{-D_*/40}$
+with failure probability $e^{-\Omega(t)}$. Below the cutoff
+the floor suffices. By exchangeability the same bound holds
+with the two counts interchanged.
+
+\paragraph{Reversing the perturbation.}
+Sum Claim~\ref{mg:reverse} over the updated large labels. Since
+$s=e^{-bn}$ and $bn=o(D)$, conditional Markov shows that at most
+$Q'e^{-D/2}$ updated labels satisfy the event of that claim, except
+with probability $e^{-D/3}$.
+If the old eligible bad collection exceeded $Qe^{-D/3}$,
+its size would exceed $e^{3\gamma n/4}$. Claim~\ref{mg:forward}, applied
+to that collection, would retain at least $Qe^{-D/3-D_*/50}$ such
+labels, contradicting the reverse estimate since
+$Q'\le Qe^{D_*/40}$. Thus the old count is bounded as claimed
+off probability $e^{-\Omega(t)}$. This last assertion concerns
+the old game alone.
+
+\paragraph{Removing eligibility.}
+For each large equilibrium delete its at most $C_1/b$ unused
+actions with margins below $e^{-bn/2}$. The label becomes
+eligible with unchanged active equations. Sum the preceding
+bound over the rectangles, restoring the full denominator
+at total cost $\exp(O(n^{8\theta}\log n+\sqrt n/b))=e^{o(D)}$.
+The simultaneous failure bound remains $e^{-\Omega(t)}$.
+Repeat with the players interchanged for $p,C_B$, and include
+the exterior bound at $z=e^{-D}$. These estimates give the
+claimed $Qe^{-D/8}$ bound. Both moves have $t\ge n^{9\eta}$,
+including at $r=\pm1$.
+\end{proof}
+\section{Concentration by replacing one random projection}\label{ep6:projection}
+
+An update of a single column in a random orthogonal basis is a
+rank-one change to both payoff matrices. To preserve a label, two
+scalar projections can be required to be extremely small. The
+fraction of labels retained by these tests is itself extremely small.
+The key is that each retained label passes the corresponding
+tests in reverse, up to a factor controlled by two scalar
+denominators. Thus the small fraction cancels in a comparison of
+\emph{total} counts.
+
+Use $G_1=X,G_2=Y$ for the independent Gaussian inputs and
+$A=G_1,B=rG_1+\sqrt{1-r^2}G_2$. Write
+$F=\log Q=\log(e^{\gamma n}+N_n(r))$. Let $v$ be uniform on the
+unit sphere in $\mathbb R^n$, independently of the game.
+For $0\le t<1$, set $s=\sqrt{1-t^2}$ and use independent fresh
+standard Gaussian vectors $H_1,H_2$ for the update
+\begin{equation}\label{ep6:step}
+ G'_j=G_j+\big[(t-1)G_jv+sH_j\big]v^\top,\qquad j=1,2.
+\end{equation}
+Write $F'$ for the resulting logarithm. Given $v$, the update
+acts only on $G_1v,G_2v$. It is exchangeable under the original
+input law. In the reverse update the fresh vectors are again
+independent standard Gaussians independent of $G'_1,G'_2,v$.
+
+\begin{theorem}\label{ep6:concentration}
+For every fixed $\gamma>0$ and $1\le p<\infty$, uniformly for
+$-1\le r\le1$ and $0\le t<1$,
+\[
+ \|F'-F\|_p\le C_{\gamma,p},\qquad
+ \|F-\mathbb E F\|_p\le C_{\gamma,p}\sqrt n .
+\]
+In particular $L_n(r)-a_n(r)$ tends to zero in every finite
+$L^p$, uniformly on the closed correlation interval. The
+probability of an absolute deviation above any fixed positive
+threshold is at most $C\exp(-c\,n^{\theta_0/(2(1+\theta_0))})$
+uniformly there, with $\theta_0$ from \eqref{ep6:tail} and $c,C$
+depending on the threshold.
+For every $b_*>0$ and $1\le p<\infty$ there is $C_{b_*,p}$ such that
+$\|L_n(r)-a_n(r)\|_p\le C_{b_*,p}\,n^{-1/2}$ for all $n$ and all
+$r\in[-1,1]$ with $a_n(r)\ge b_*$. In particular
+$\|L_n(r_n)-a_n(r_n)\|_p=O(n^{-1/2})$ along every deterministic
+sequence with $\liminf_n a_n(r_n)>0$.
+\end{theorem}
+
+\subsection{The effect of a single update}
+We now show that for some positive constants $c,C,\theta_0$
+depending only on the floor parameter $\gamma$ (through
+$\delta,\eta,\lambda$, which are chosen from $\gamma$),
+\begin{equation}\label{ep6:tail}
+ \Pr\{|F-F'|>z\}\le C e^{-c z^{\theta_0}}
+ \qquad (z\ge0).
+\end{equation}
+We prove this uniformly in $t$ up to one. First we obtain a lower
+bound on the number of old labels that survive. We then estimate
+the number of possible predecessors conditional on the new game.
+
+\paragraph{The forward tests.}
+Take $\delta>0$ small enough for at most $e^{\gamma n/4}$ support
+pairs outside $\delta n\le k\le(1-\delta)n$ for all large $n$. Take
+$D=n^{1-\eta}$ from Theorem~\ref{ep6:margin} with $\eta$ as in that
+theorem (in particular $\eta<1/4$)
+and put $\omega=e^{-4D}$. Work on its good event and the good
+geometry of Lemma~\ref{lem:sep6} on both sides with no withheld
+rows. Include $\|A\|,\|B\|\le C\sqrt n$. Call a label good when
+its size belongs to this interval and all its margins are at
+least $e^{-D}$. If $Q>2e^{\gamma n}$ then at least $Q/3$ labels
+are good. We only need to prove $F-F'\le 22u+O(1)$ in this
+case since otherwise the floor suffices.
+
+For $M=A,B$ write $M'=M+d_Mv^\top$. In
+\eqref{ep6:step} let $H_A=H_1$, $H_B=rH_1+\sqrt{1-r^2}H_2$, so
+$d_M=-(1-t)Mv+sH_M$. Use an auxiliary experiment with independent
+standard Gaussian vectors $g,z_1,z_2$, taking
+\[
+ v=g/\|g\|,\qquad H_j=\sqrt n\,z_j/\|g\|\quad (j=1,2).
+\]
+Write $z_A,z_B$ for the analogous linear combinations.
+Let $x=p/\|p\|,y=q/\|q\|$ be the two unit directions of a good
+label, extended by zero. With $\alpha=(1-t)/s\in[0,1]$, require
+\begin{equation}\label{ep6:pins}
+ |\ell_1|=|g^\top y|\le\omega,\qquad
+ |\ell_2|=\left|z_B^\top x-\alpha x^\top B g/\sqrt n\right|
+                      \le\omega .
+\end{equation}
+These are two linear Gaussian tests with covariance eigenvalues
+bounded above and below uniformly. The same holds for the four
+tests of two labels except on the union of their two neighbor
+lists from Lemma~\ref{lem:sep6}. Indeed the $z_B$ component
+bounds the norm of the two coefficients on the second tests
+from below up to a fixed factor. Their contribution to the $g$
+component is bounded by a fixed multiple of those coefficients.
+The separated $y$ directions then bound the remaining coefficients.
+Consequently the orthonormal frames for these pairs of scalar tests
+are separated in the sense of Corollary~\ref{lem:intermediate},
+the neighbor lists being those of Lemma~\ref{lem:sep6}, with at most
+$2e^{\gamma n/4}$ exceptional partners per label.
+
+The probability of \eqref{ep6:pins} lies between two fixed positive
+multiples of $\omega^2$. Its test on the orthonormal frame lies
+in a fixed ball. Hence its sum over good labels has conditional
+mean at least $cQ\omega^2\ge e^{2\gamma n/3}$. By the Gaussian
+estimate \eqref{ep6:small}, for $u_0\le u\le\sqrt n$ we obtain,
+except with conditional probability at most $C\exp(-c u^{\theta_1})$,
+the lower bound
+\begin{equation}\label{ep6:many}
+ \#\{\text{good labels passing both tests}\}\ge cQ\omega^2 e^{-u}.
+\end{equation}
+
+\paragraph{The two denominators.}
+For $M=A,B$ extend the operator $C_M^{-1}$ to an $n$ by $n$
+matrix $K_M$ by projecting off the constant on $I$, applying
+the inverse, and extending by zero from $J$, ignoring coordinates
+outside $I$. Put
+\begin{equation}\label{ep6:den}
+ D_M=1+v^\top K_M d_M .
+\end{equation}
+Require $|D_A|,|D_B|\ge e^{-10u}$. To bound the loss, restrict to
+the common event $\sqrt n/2\le\|g\|\le2\sqrt n$ and
+$\|z_1\|,\|z_2\|\le 2\sqrt n$ of exponentially high probability.
+
+\paragraph{A dimension-free denominator estimate.}
+We give an elementary Gaussian polynomial bound first. For any
+quadratic polynomial $P_0$ in independent standard normals with
+$\|P_0\|_2\ge c_0>0$ and $0<h<1$,
+\begin{equation}\label{ep6:poly}
+ \Pr\{|P_0|\le h\}\le C_{c_0}h^{2/5}.
+\end{equation}
+Write $V_0=\operatorname{Var} P_0$. If $V_0\le h^{2/5}$, the mean
+is bounded away from zero for small $h$, and Chebyshev suffices.
+Otherwise diagonalize the quadratic part, writing
+$P_0=a+\sum_j(\lambda_j Z_j^2+b_j Z_j)$.
+Its characteristic function has modulus
+\[
+ \prod_j(1+4\lambda_j^2 w^2)^{-1/4}
+ \exp\left(-\frac12\sum_j\frac{b_j^2 w^2}{1+4\lambda_j^2 w^2}\right)
+ \le (1+2V_0 w^2)^{-1/4}.
+\]
+Indeed take inverse fourth powers, use $e^z\ge1+z$ on each factor,
+then multiply. Bound the indicator by
+$e^{1/2}\exp(-P_0^2/(2h^2))$ and use the Gaussian Fourier formula.
+The bound is $O(h^{1/2}V_0^{-1/4})$, proving \eqref{ep6:poly}.
+
+In the auxiliary experiment the polynomial for the denominator is
+\[
+ P_M=\frac{\|g\|^2}{n}D_M
+ =\frac{\|g\|^2}{n}
+  +\frac{s}{\sqrt n} g^\top K_M z_M
+  -\frac{1-t}{n} g^\top K_M M g .
+\]
+We claim that its conditional $L^2$ norm, given any values
+$|\ell_1|,|\ell_2|\le\omega$, is bounded below uniformly.
+First $\operatorname{tr}(K_M M)=k-1$ because its image lies in
+the active column contrast space and it is the identity on that
+space. Thus $\mathbb E P_M=1-(1-t)(k-1)/n\ge\delta$ before
+conditioning. Conditioning the Gaussian input $(g,z_1,z_2)$ on
+two linear forms with the stated values removes a rank-two
+orthogonal projection from its covariance and adds a mean of
+norm at most $C\omega$. The change in the expectation of the
+quadratic is therefore at most
+\[
+ C\left(n^{-1}+\frac{s\|K_M\|}{\sqrt n}\right),
+\]
+using $\|M\|\le C'\sqrt n$, $1-t\le s$ and the operator norm of
+the symmetric quadratic form. This proves the claim when
+$s\|K_M\|/\sqrt n$ is sufficiently small.
+
+For the other case use the spread of the original two unit vectors
+from the proof of Lemma~\ref{lem:sep6}. Their overlaps with the
+normalized constants on their positive supports are at least
+$c_\delta>0$, by summing the positive coordinates of size at least
+$c'/\sqrt n$. Given $g$ and the two scalar tests, $z_M$ has
+covariance at least the projection off $x$. Hence
+\[
+ \operatorname{Var}(P_M\mid g,\ell_1,\ell_2)
+ \ge c_\delta^2 (s^2/n)\|K_M^\top g\|^2 .
+\]
+Also the covariance of $g$ given the two forms is at least
+$cP_{y^\perp}$. Indeed conditioning first on $\ell_1$ leaves
+that projection as covariance, and $\ell_2$ is a linear observation
+of bounded coefficient norm with independent unit Gaussian noise.
+On the active column contrasts the projected quadratic form is
+bounded below by $c_\delta^2$ times the squared norm, by the
+overlap for $y$. Consequently
+\[
+ \mathbb E[\|K_M^\top g\|^2\mid\ell_1,\ell_2]\ge c'\|K_M\|^2 .
+\]
+Taking conditional expectations proves the claimed uniform
+lower bound on the second moment. This argument permits either
+$M$ even when $r=1$ or $r=-1$.
+
+The conditional Gaussian can be parametrized on its affine
+support by independent standard normals. Apply \eqref{ep6:poly}
+there with $h=4e^{-10u}$. On $\|g\|\le2\sqrt n$, a denominator
+failure implies $|P_M|\le h$. Thus the loss in expected hits on
+the common event is at most $C Q\omega^2 e^{-4u}$. By Markov's
+inequality at least half the lower bound in \eqref{ep6:many} is retained after both
+denominator tests, except with probability $O(e^{-3u})$ in
+addition to the norm and small-value exceptions.
+
+\paragraph{Returning to the exchangeable experiment.}
+Under the original experiment introduce an independent Gaussian
+length so that $g$ is again standard with direction $v$. In both
+experiments put $\rho=n/\|g\|^2$. Given $g$, the original density
+relative to the auxiliary one in $H_1,H_2$ has log
+\begin{equation}\label{ep6:rn}
+ n\log\rho+\tfrac12(\rho^{-1}-1)(\|H_1\|^2+\|H_2\|^2).
+\end{equation}
+In \eqref{ep6:rn} restrict the three squared lengths
+under the original law to differ from $n$ by at most
+$\sqrt{n u^{\theta_1/2}}$. The complement has probability
+$O(\exp(-c u^{\theta_1/2}))$ by the chi-square moment generating
+function. On this event the log density ratio is $O(u^{\theta_1/2})$,
+absorbed by the auxiliary failure bound $C\exp(-c u^{\theta_1})$.
+Both the forward tests and the denominator bounds are now
+interpreted with $z_j=H_j\|g\|/\sqrt n$.
+
+\paragraph{Exact persistence and reverse counting.}
+For a passing label the unique new probability solutions of the
+active tie equations, before testing signs, are
+\begin{equation}\label{ep6:rankone}
+ q'=q-K_A d_A\,\frac{v^\top q}{D_A},\qquad
+ p'=p-K_B^\top v\,\frac{d_B^\top p}{D_B}.
+\end{equation}
+Indeed the corrections are contrasts. Substitution gives the
+new ties, and nonzero denominators imply invertible updated
+contrasts by the rank-one determinant identity. In particular
+\begin{equation}\label{ep6:reverse}
+ v^\top q'=(v^\top q)/D_A,\qquad
+ d_B^\top p'=(d_B^\top p)/D_B.
+\end{equation}
+On the common event, \eqref{ep6:pins} gives
+$|v^\top y|\le2\omega/\sqrt n$ and
+$|d_B^\top x|\le2s\omega$.
+The changes of the two strategies are at most
+$\operatorname{poly}(n)e^{D+10u}\omega$ by the inverse bounds.
+For the scores, use \eqref{ep6:reverse} in
+$A'q'=Aq'+d_A v^\top q'$ and
+$(B')^\top p'=B^\top p'+v d_B^\top p'$.
+The same bound with another polynomial applies, including to
+the ties. Since $u\le\sqrt n$ and $\omega=e^{-4D}$, all signs
+persist. These are distinct exact labels of the updated game.
+
+Since both original simplex norms are at least $1/\sqrt n$, their
+ratios to the new norms are at most two for large $n$. Thus with
+$x'=p'/\|p'\|$, $y'=q'/\|q'\|$, the reverse tests are
+\begin{equation}\label{ep6:backtest}
+ |v^\top y'|\le 4\omega e^{10u}/\sqrt n,\qquad
+ |(-d_B)^\top x'|\le 4s\omega e^{10u}.
+\end{equation}
+Given $G'_1,G'_2$, the direction $v$ is still uniform. For any
+one of their equilibrium labels the probability of the first test
+is at most $C\omega e^{10u}$ by the spherical coordinate density.
+Given also $v$, the scalar in the second test has Gaussian variance
+$s^2$ by the reverse form of \eqref{ep6:step}. Hence the conditional
+expected number passing the reverse tests is at most
+$C Q'\omega^2 e^{20u}$, where $Q'=e^{F'}$. Markov bounds the
+number by $C Q'\omega^2 e^{21u}$ except with probability $e^{-u}$.
+Comparison with half the lower bound in \eqref{ep6:many} cancels $\omega^2$.
+We obtain $F-F'\le22u+O(1)$ on this event. Apply
+exchangeability to the other direction. Including the exceptional
+probability of Theorem~\ref{ep6:margin}, with $\kappa=9\eta$, gives
+\[
+ \Pr\{|F-F'|>22u+C\}
+ \le C'\{\exp(-c u^{\theta_1/2})+\exp(-c n^\kappa)\}.
+\]
+For larger thresholds use the bound at $u=\sqrt n$ and
+$|F-F'|\le C_\gamma n$. This yields \eqref{ep6:tail} with
+$\theta_0=\min(\theta_1/4,\kappa)$, decreasing constants if needed.
+
+\subsection{From one update to the full count}
+In any fixed orthonormal basis $v_1,\ldots,v_n$ the pairs
+$(G_1v_i,G_2v_i)$ are independent. Apply the variance bound
+by resampling one independent variable at a time and average over
+a random Haar basis. Each direction has the law of $v$.
+Thus for any square-integrable function $Z$ of the inputs,
+with $Z'$ its updated version,
+\begin{equation}\label{ep6:gap}
+ \operatorname{Var} Z\le \frac n{2(1-t)}
+          \mathbb E (Z-Z')^2 .
+\end{equation}
+Indeed at $t=0$ this is the independent replacement argument.
+For general $t$ use the conditional Gaussian Hermite expansion
+in each replacement variable. A nonconstant component of degree
+$j$ has its squared norm multiplied by $1-t^j\ge1-t$ in half the
+expected squared difference.
+
+For reference, writing $W=F-\mathbb EF$, we have for
+$p=2,4,8,\ldots$ at $t=0$
+\begin{equation}\label{ep6:mom}
+ \|W\|_p\le C p\sqrt n\,\|F-F'\|_p .
+\end{equation}
+For $p=2$ this follows immediately. For $p\ge4$ apply
+\eqref{ep6:gap} to $|W|^{p/2}$. By the mean value bound,
+exchangeability and H\"older,
+\[
+ \|W\|_p^p\le \|W\|_{p/2}^p+
+ C_0 n p^2 \|F-F'\|_p^2\|W\|_p^{p-2}.
+\]
+Divide by $\|W\|_p^{p-2}$ when nonzero and sum the resulting
+squared bounds over dyadic exponents. This proves \eqref{ep6:mom}.
+
+Integrating \eqref{ep6:tail} and using \eqref{ep6:mom} gives, for
+all real $p\ge2$ by rounding up to a dyadic power,
+\[
+ \|F'-F\|_p\le C p^{1/\theta_0},\qquad
+ \|F-\mathbb E F\|_p\le C\sqrt n\,p^{1+1/\theta_0}.
+\]
+Consequently for $z\ge1$, by Markov with $p$ a sufficiently
+small constant times $z^{\theta_0/(1+\theta_0)}$ for large $z$,
+\begin{equation}\label{ep6:fulltail}
+ \Pr\{|F-\mathbb E F|>z\sqrt n\}
+ \le C\exp\big(-c z^{\theta_0/(1+\theta_0)}\big).
+\end{equation}
+No negative power of $1-|r|$ occurs in these estimates.
+
+Finally the deterministic difference between $F/n$ and $L_n(r)$
+lies in $[0,\gamma+(\log 2)/n]$. For a fixed positive tolerance
+choose the floor parameter less than a quarter of that tolerance.
+This yields the uniform probability and moment assertions about
+the unfloored count, including almost sure concentration along
+any deterministic sequence $r_n\in[-1,1]$ under any coupling
+by Borel--Cantelli. Let $a_n(r)\ge b_*$ and take $\gamma=b_*/4$.
+Then $\mathbb EF\ge n a_n(r)\ge4\gamma n$, and $\log N_n(r)\ge 2\gamma n$ except with probability
+bounded by \eqref{ep6:fulltail} at $z=\gamma\sqrt n$.
+Off the exception the log discrepancy is at most $e^{-\gamma n}$,
+and on it at most $\gamma n+\log2$, so $\|F-\log N_n(r)\|_p=O(1)$.
+This proves the remaining $L^p$ bounds in
+Theorem~\ref{ep6:concentration}.
+\section{An exponential upper tail under a tilted law}\label{ep6:entropy}
+
+We now use the one-projection update at $t=0$ under a change of
+measure. This supplies the exponential upper tail needed for
+comparisons between nearby dimensions, including at $r=1$.
+
+\begin{theorem}\label{ep6:exp}
+Fix $\gamma>0$ and put $Q=e^{\gamma n}+N_n(r)$, $F=\log Q$.
+There are $C<\infty$ and $\tau_0>0$ such that for all
+$0<\tau\le\tau_0$ uniformly in $n$ and $-1\le r\le1$,
+\begin{equation}\label{ep6:entropybd}
+ \operatorname{Ent}(Q^\tau)\le C n\tau^2\mathbb E Q^\tau,\qquad
+ 0\le\frac{\log\mathbb E Q^\tau}{n\tau}
+       -\frac{\mathbb EF}{n}\le C\tau .
+\end{equation}
+Consequently for each fixed $h>0$ there is $c_h>0$ such that
+\[
+ \sup_{-1\le r\le1}\Pr\{L_n(r)>a_n(r)+h\}\le C_h e^{-c_h n}.
+\]
+Also
+$\lim_{\tau\downarrow0}\sup_{n,r}
+ |(n\tau)^{-1}\log\mathbb E N_n(r)^\tau-a_n(r)|=0$.
+\end{theorem}
+
+The second inequality in \eqref{ep6:entropybd}, which the proof
+below derives from the first by Herbst's argument, is equivalent to
+the bound $\log\mathbb E e^{\tau(F-\mathbb EF)}\le Cn\tau^2$
+for $0<\tau\le\tau_0$. Exponential Markov then gives
+$\Pr\{F-\mathbb EF\ge z\}\le\exp(-\min\{z^2/(4Cn),\tau_0z/2\})$
+for $z>0$. This is the form in which later sections use the upper
+tail from \eqref{ep6:entropybd}.
+
+\subsection{Margins under an upward tilt}\label{ep6:tilted}
+
+Use $\mathbb P_\tau$ with density $Q^\tau/\mathbb E Q^\tau$
+on the original game. All auxiliary choices given the game
+retain their original laws. We need only that a fixed fraction
+of labels have good margins if $Q>2e^{\gamma n}$. It would not
+suffice to multiply a stretched-exponential failure probability
+by the largest possible tilt at fixed $\tau$.
+
+Take $\delta$ and the geometry of the projection proof.
+Use Theorem~\ref{ep6:margin} with a sufficiently small $\eta$ and
+set $D=n^{1-\eta}$, $b=n^{-8\eta}$. We claim that uniformly for
+$0\le\tau\le\tau_0$ and all $r$, except on a set of
+$\mathbb P_\tau$ probability $O(e^{-n^\zeta})$ for some $\zeta>0$,
+the following bound holds.
+\begin{equation}\label{ep6:goodtilt}
+ Q>2e^{\gamma n}\quad\Longrightarrow\quad
+ \#\{\text{good labels in the projection proof}\}\ge Q/3 .
+\end{equation}
+We may include all unconditioned geometric estimates with
+failure $O(e^{-c n})$ from the margin and projection proofs on
+the same event, by decreasing $\tau_0$ since $Q\le e^{C_\gamma n}$
+and the normalizer is at least one. This includes crude upper
+bounds on the numbers of small unused margins per label, as
+proved by a union bound over the independent exterior tests.
+Throughout the proof all rectangular games use the original $n$
+in scales and floor.
+
+For $0\le\tau\le n^{-1+90\eta}$, apply the margin theorem at
+$12\eta$, allowed by taking $\eta$ sufficiently small. Its threshold
+$e^{-n^{1-12\eta}}$ is larger than $e^{-D}$. The proof there
+gives failure $e^{-\Omega(n^{108\eta})}$ from coverage and the
+small-value and deletion estimates, with still smaller errors
+in the boundary layers. This dominates the density bound
+$e^{C_\gamma n^{90\eta}}$ and proves \eqref{ep6:goodtilt} here.
+
+For $n^{-1+90\eta}\le\tau\le\tau_0\le1$, first work in a fixed
+rectangle after $O(1/b)$ deletions, writing $Q_R$ for its
+floored count. Use eligibility at threshold $e^{-bn/2}$.
+The boundary layers will require a larger threshold for eligibility
+and a corresponding larger deletion budget.
+Let $B_R$ count eligible large labels with a bad interior margin
+below $e^{-D}$ on the $q,C_A$ side. For the moment consider
+the interior-noise case $\sigma\ge e^{-bn/4}$.
+
+Claim~\ref{mg:forward}, applied on a game satisfying the
+unconditioned geometric estimates to the collection of the $B_R$
+labels (here $D_*=D$), gives the following statement. When
+$B_R\ge e^{3\gamma n/4}$, with conditional probability at least
+$1-e^{-\Omega(n^{9\eta})}\ge1/2$ the updated list has at least
+$e^{-D/50} B_R$ labels which were covered and bad in the original
+rectangle. This uses just the random choice of rows, the projected
+small-value estimate and the norm bound, and the auxiliary choices
+keep their law under $\mathbb P_\tau$. In particular it uses no
+comparison of $Q_R$ with the updated denominator. Write $B_*$ for
+the number of updated labels qualifying in this way, requiring the
+original geometry. By Claim~\ref{mg:reverse}, which holds in the
+untilted joint law, summed over the updated large labels with
+the amplitude $s=e^{-bn}$ of Section~\ref{sec:margin6} and $bn=o(D)$,
+\[
+ \mathbb E[B_*\mid\text{updated game, row set}]
+ \le e^{-3D/4} Q'_R
+\]
+for large $n$. Hence by conditional Jensen,
+$\mathbb E B_*^\tau\le e^{-3\tau D/4}\mathbb E Q_R^\tau$,
+since the two marginal laws agree. Using the forward lower bound
+and treating small lists and geometric exceptions separately gives
+\begin{align}
+ \mathbb E B_R^\tau
+ &\le 2 e^{\tau D/50}\mathbb E B_*^\tau
+      +e^{3\tau\gamma n/4}+ O(e^{-c n})\nonumber\\
+ &\le e^{-\tau D/2}\mathbb E Q_R^\tau . \label{ep6:badtilt}
+\end{align}
+Here $Q_R^\tau\ge e^{\tau\gamma n}$, $\tau D\ge n^{89\eta}$ and
+$\tau_0$ was chosen small for the geometric exception. The other
+side uses the transposed move.
+
+In a boundary layer use the coupled move of Section~\ref{sec:margin6}, at $\eta_1=10\eta$ with
+$b_0=n^{-80\eta}$ and eligibility threshold $e^{-b_0n/2}$.
+Use rectangles with $O(1/b_0)$ deletions. By
+Claim~\ref{mg:forward} its forward loss in the log is
+$O(n^{1-\eta_1})=o(D)$, and by Claim~\ref{mg:reverse} the reverse
+upper bound is $n^{O(1)}e^{-D+b_0n}\le e^{-3D/4}$. Thus
+\eqref{ep6:badtilt} holds in this case as well.
+
+For either choice of threshold, every large label can be made
+eligible by deleting its unused actions below that threshold.
+The deletion budget holds outside an exception of probability
+$O(e^{-cn})$ by the independent exterior tests. We compare
+moments before summing over rectangles. If $j$ actions are removed,
+\begin{equation}\label{ep6:rectmom}
+ \mathbb E Q_R^\tau\le C^j\mathbb E Q^\tau .
+\end{equation}
+Indeed add one fresh action. On good operator norms in the smaller
+game, each large label survives with conditional probability at
+least $c>0$ by the bounded unit tie. With the floor retained,
+the surviving mass including the floor is at most the old mass
+and its conditional mean is at least a fixed positive fraction of
+it, since small labels are negligible. Raising to $\tau\le1$
+retains at least that fraction in conditional expectation. The
+bad norm events cost $O(e^{-cn})$ in the moment by the choice of
+$\tau_0$, absorbed in a fixed factor per step. Iterate to prove
+\eqref{ep6:rectmom}.
+
+By \eqref{ep6:badtilt}, \eqref{ep6:rectmom} and subadditivity of
+the $\tau$ power, the expected $\tau$ power of the number of
+large labels with any bad interior margin is at most
+\[
+ \left\{\exp\big(O(n^{80\eta}\log n)-\tau D/2\big)
+               +O(e^{-cn})\right\}\mathbb E Q^\tau .
+\]
+For exterior margins below $e^{-D}$ delete the corresponding
+single action. Given its smaller game the expected number of
+hits is at most $C\sqrt n e^{-D}$ times the smaller count.
+Conditional Jensen and \eqref{ep6:rectmom} give the same bound
+after summing over the $2n$ choices. Since $\tau D\ge n^{89\eta}$,
+the total bad count exceeds $Q/10$ with probability
+$O(e^{-n^\zeta})$ under $\mathbb P_\tau$ for some $\zeta>0$,
+by bounding $Q^\tau$ there by $10^\tau$ times the bad count to
+power $\tau$. This proves \eqref{ep6:goodtilt}.
+
+\subsection{One-sided increments and entropy}
+
+Use \eqref{ep6:step} with $t=0$. We claim
+\begin{equation}\label{ep6:tiltstep}
+ \mathbb E_\tau[(F-F')_+^2]\le C_\gamma
+ \qquad(0\le\tau\le\tau_0).
+\end{equation}
+On the original games of \eqref{ep6:goodtilt} with
+$Q>2e^{\gamma n}$, the forward part of the proof of
+\eqref{ep6:tail} holds \emph{conditionally} with failure
+$O(\exp(-c u^{\theta_1/2}))$ for $u_0\le u\le\sqrt n$.
+In particular at least $c Q\omega^2 e^{-u}$ labels in the new
+game pass \eqref{ep6:backtest}. Let $R_u$ count all labels of
+the new game passing those reverse tests. In the original untilted
+joint law,
+$\mathbb E[R_u\mid G'_1,G'_2]\le C Q'\omega^2e^{20u}$.
+On the forward success event write $d=F-F'$. For $d\ge 30u$
+and $\tau_0\le1/4$ we have
+\[
+ Q^\tau=(Q')^\tau e^{\tau d}
+ \le C (Q')^\tau\,\frac{R_u}{Q'\omega^2}
+              \exp\big(u-(1-\tau)30u\big).
+\]
+Integrate with the untilted joint law, conditioning the right side
+on the updated game. Dividing by $\mathbb E Q^\tau=\mathbb E(Q')^\tau$
+bounds this tilted probability by $Ce^{-3u/2}$. When $Q$ is at most
+twice the floor we already have $d\le\log2$. Including the forward
+and geometric exceptions, integrating the tail through $\sqrt n$
+and then using the deterministic $O(n)$ bound proves
+\eqref{ep6:tiltstep}.
+
+\begin{proof}[Proof of Theorem~\ref{ep6:exp}]
+Use $\operatorname{Ent}(W)=\mathbb E(W\log W)-\mathbb EW\log\mathbb EW$.
+As in \eqref{ep6:gap}, work first with a fixed orthonormal basis
+of input columns, conditioning on all column pairs but one.
+Entropy tensorizes, so the total entropy is bounded above by
+the sum of the expected one-coordinate entropies. This follows by
+iterating the conditional entropy identity and Jensen for the convex
+entropy functional, whose convexity follows from joint convexity
+of $(x,y)\mapsto x\log(x/y)$. For one coordinate, with $W'$ its
+conditionally independent replacement, the expected conditional
+entropy is at most
+$\frac12\mathbb E[(W-W')(\log W-\log W')]$ by Jensen for the log.
+Apply this to $W=Q^\tau$, average the basis as before and use
+exchangeability. Since $1-e^{-x}\le x$ for $x\ge0$, this yields
+\[
+ \operatorname{Ent}(Q^\tau)
+ \le n\mathbb E[(Q^\tau-(Q')^\tau)\tau(F-F')\mathbf1_{\{F>F'\}}]
+ \le n\tau^2\mathbb E[Q^\tau(F-F')_+^2].
+\]
+Apply \eqref{ep6:tiltstep} for the first inequality in
+\eqref{ep6:entropybd}. The derivative of
+$\tau^{-1}\log\mathbb E Q^\tau$ is
+$\operatorname{Ent}(Q^\tau)/(\tau^2\mathbb E Q^\tau)$, and its
+value at zero by continuity is $\mathbb EF$. Integrate the bound.
+The preceding steps use $n$ above a cutoff depending on $\gamma$.
+For the finitely many smaller $n$, $F$ takes values in an interval
+of length at most $C_\gamma n$, so the entropy form of Hoeffding's
+lemma gives $\operatorname{Ent}(Q^\tau)\le\tfrac18 C_\gamma^2n^2\tau^2
+\,\mathbb EQ^\tau$, which is absorbed in the constant.
+
+For the upper tail take $\gamma<h/4$ and $n$ sufficiently large,
+then use exponential Markov with a fixed $\tau>0$ sufficiently
+small in terms of $C$ and $h$. For the last assertion use
+$\mathbb E N_n^\tau\le\mathbb E Q^\tau$ and
+$\mathbb E F/n-a_n(r)\le\gamma+(\log2)/n$.
+Take $n$ above a fixed sufficiently large cutoff, then send
+$\tau$ to zero and $\gamma$ to zero. For the finitely many
+smaller dimensions use the deterministic bounded range of the
+log and Taylor's formula uniformly over $r$. Jensen gives the
+other direction.
+\end{proof}
+
+\begin{corollary}\label{ep6:tau}
+For each $b_*>0$, uniformly on all $(n,r)$ with
+$a_n(r)\ge b_*$ and $0<\tau\le\tau_0(b_*)$,
+\[
+ 0\le (n\tau)^{-1}\log\mathbb E N_n(r)^\tau-a_n(r)
+    \le C_{b_*}\tau .
+\]
+\end{corollary}
+\begin{proof}
+Fix $\gamma=b_*/4$.
+Since $\mathbb EF\ge na_n(r)\ge4\gamma n$, the last step in the proof
+of Theorem~\ref{ep6:concentration} gives $0\le F-\log N_n(r)\le
+e^{-\gamma n}$ outside an event of probability at most
+$C\exp(-c n^{\theta_0/(2(1+\theta_0))})$, on which
+$0\le F-\log N_n(r)\le\gamma n+\log2$. Hence, uniformly,
+$\mathbb EF/n-a_n(r)\le Cn^{-2}$ and
+$\operatorname{Var}(\log N_n(r))\le
+2\mathbb E(F-\mathbb EF)^2+2\mathbb E(F-\log N_n(r))^2\le Cn$. For $\tau\ge n^{-2}$
+the claim now follows from \eqref{ep6:entropybd}.
+For $\tau<n^{-2}$ the variable
+$Z=\tau(\log N_n-\mathbb E\log N_n)$ is bounded by $\log4$ in
+absolute value, so $\log\mathbb E e^Z\le C\mathbb E Z^2\le C'n\tau^2$.
+\end{proof}
+\section{Support sizes, dimensions and nearby correlations}\label{s6:sec}
+
+For the quantitative bounds let $K\subset[-1,1]$ be a compact set satisfying
+\begin{equation}\label{eq:lower}
+ \liminf_{n\to\infty}\inf_{r\in K}a_n(r)>0 .
+\end{equation}
+Only the estimates bearing a subscript $K$ or restricted to $K$
+require \eqref{eq:lower}. All qualitative comparisons on the full
+interval hold without it. Finitely many small dimensions can be
+absorbed into constants by boundedness. Write $P_{n,r}$
+for the game law and $N_{n,k}$ for its count at common support size $k$.
+
+\paragraph{Tails and changes of law.}
+For some $c,C,\nu_K>0$ depending only on $K$, for $r\in K$ and $u>0$,
+\begin{equation}\label{s6:tails}
+ \Pr\{L_n-a_n\ge u\}\le C e^{-c n u^2},\qquad
+ \Pr\{a_n-L_n\ge u\}\le C e^{-c(\sqrt n\,u)^{\nu_K}}.
+\end{equation}
+For any law $\mu$ of finite relative entropy
+$H=D_{\rm KL}(\mu\Vert P_{n,r})$,
+\begin{equation}\label{s6:change}
+ \mathbb E_\mu L_n\le a_n+C_K\sqrt{H/n}.
+\end{equation}
+Indeed Corollary~\ref{ep6:tau} gives
+$\log\mathbb E\exp(\tau n(L_n-a_n))\le C_K n\tau^2$
+for all $\tau\ge0$, enlarging the constant for $\tau\ge\tau_0$
+by $0\le L_n\le\log4$. Optimize exponential Markov for the upper
+tail. Jensen under $\mu$ applied to the exponential divided by the
+density gives $\mathbb E_\mu L_n-a_n\le C_K\tau+H/(n\tau)$,
+proving \eqref{s6:change} by optimization. For the lower tail take
+$\gamma>0$ with $a_n\ge 8\gamma$ uniformly for large $n$ by
+\eqref{eq:lower}. On $L_n<2\gamma$, the floored
+log $F$ falls below its mean by at least $\gamma n$.
+Otherwise $F-nL_n\le e^{-\gamma n}$ and $\mathbb EF\ge n a_n$.
+Use \eqref{ep6:fulltail} on both events, with $u\le\log4$ and
+$\sqrt n\,u\ge1$ since other cases are immediate after changing
+constants. This gives the second bound.
+
+\paragraph{Deterministic support weights (sketch).}
+The floored estimates of Theorems~\ref{ep6:margin},
+\ref{ep6:concentration} and \ref{ep6:exp} hold also for
+$Q=e^{\gamma n}+\sum_{\ell}w_\ell$ with deterministic
+$0\le w_{I,J}\le1$ summed over equilibrium labels. In the margin
+bound use the same weights on bad labels. Indeed retain original
+indices and weights in all subgames. Small supports still have
+negligible mass and every surviving label keeps its weight.
+Coverage uses Markov on the missed weight. Multiply each projected
+test by its label weight, as allowed in the small-value bounds.
+All reverse conditional expectations are linear sums over the
+updated list with these fixed weights, and the moment comparisons
+under the tilt apply to the weighted denominator itself.
+No separation estimate changes.
+
+Granting these weighted versions, uniformly for $r\in K$,
+\begin{equation}\label{s6:bands}
+ \left|a_n(r)-\max_{1\le k\le n}
+            n^{-1}\mathbb E\log(1+N_{n,k})\right|
+ \le C_K\sqrt{\log(2n)/n}.
+\end{equation}
+Take the preceding $\gamma$ and $F_k=\log(e^{\gamma n}+N_{n,k})$.
+The weighted version of \eqref{ep6:entropybd} implies
+$\Pr(F_k-\mathbb EF_k\ge z)\le C e^{-c z^2/n}$ for $z>0$
+by the same bounded-range argument. Since
+$\log N_n\le\log n+\max_k F_k$, integrating the union bound gives
+$n a_n\le\max_k\mathbb E F_k+O_K(\sqrt{n\log(2n)})$.
+A maximizing $k$ therefore has $\mathbb EF_k\ge4\gamma n$
+for large $n$. By \eqref{ep6:fulltail} with weights,
+$F_k<3\gamma n$ has probability smaller than every inverse power.
+Off this event replacing its floor by one costs $O(e^{-\gamma n})$.
+This proves one side, and $1+N_{n,k}\le2 N_n$ gives the other.
+
+\begin{proposition}[Dimension comparison]\label{s6:dim}
+For $1\le m\le n$ and $r\in K$,
+\[
+ -C_K\frac{n-m}{n}\le a_n(r)-a_m(r)
+               \le C_K\sqrt{\frac{n-m}{n}} .
+\]
+Moreover $\sup_{-1\le r\le1}|a_n(r)-a_m(r)|\to0$ whenever
+$m/n\to1$ and $n\to\infty$.
+\end{proposition}
+\begin{proof}
+Fix $\gamma>0$ and use the common floor in
+$U_l=\log(e^{\gamma n}+N_l(r))$, $l=m,n$. Write $j=n-m\ge1$.
+Take $\delta$ small enough that sizes $k>(1-\delta)n$ contribute
+at most $e^{\gamma n/4}$ for large $n$. We may take
+$j\le\delta n/2$ since larger $j$ are trivial for the quantitative
+bound. Adding one action to each player at a time, through square
+games of sizes $m,m+1,\dots,n$, gives
+$\mathbb E U_n\ge\mathbb E U_m-C_\gamma j$ on the full interval.
+At each step let $Z$ consist of the new row of $A$ on the old
+columns and the new column of $B$ on the old rows. These entries
+use disjoint cells, so $Z$ is a standard Gaussian vector
+independent of the smaller game, also at $r=\pm1$. An old
+equilibrium survives if both new scores lie in intervals of length
+one below the respective unit ties. Use the two-dimensional frames
+$V_\ell=\operatorname{diag}(y_\ell,x_\ell)$ of unit equilibrium
+directions. On the norm event the unit ties of large labels are at
+most $C/\sqrt\delta$, so the weights are supported in a fixed
+ball. The cross projection norm of two such frames is
+$\max\{|y_\ell^\top y_{\ell'}|,|x_\ell^\top x_{\ell'}|\}$.
+Hence Lemma~\ref{lem:sep6} with no withheld rows, applied for both
+players to the current square game as a game of its own dimension
+$l\ge n/2$ (with at most $e^{\gamma l/4}\le e^{\gamma n/4}$
+exceptions), gives the separation hypothesis of
+Corollary~\ref{lem:intermediate} with at most
+$2e^{\gamma n/4}\le e^{\gamma n/3}$ exceptions per label. If the
+expected number of passing labels is below $e^{2\gamma n/3}$, the
+floor already makes the loss at most $Ce^{-\gamma n/3}$.
+Apply \eqref{ep6:small} and integrate the positive log loss
+through $\sqrt n$, using the deterministic linear bound beyond it.
+
+For the reverse comparison Chebyshev and
+Theorem~\ref{ep6:concentration} give
+$U_n\ge\mathbb EU_n-C_\gamma\sqrt n$ with probability at least
+$1/2$. Delete $j$ uniformly random actions of each player,
+independently. Each label of size at most $(1-\delta)n$ survives
+by avoiding its supports with probability at least
+$(\delta/2)^{2j}$. Including the floor, the preserved mass is at
+most $e^{U_n}$ and has conditional expectation at least
+$(\delta/2)^{2j}e^{U_n}/2$. Thus with unconditional probability
+at least $e^{-C_\gamma j}$ the smaller game satisfies
+\[
+ U_m\ge\mathbb EU_n-C_\gamma(\sqrt n+j).
+\]
+It has the ordinary $m$-game law. The upper tail from
+\eqref{ep6:entropybd} applies also to $U_m$ since it is the
+increasing convex $1$-Lipschitz transform
+$z\mapsto\log(e^z+e^{\gamma n}-e^{\gamma m})$ of the usual
+floored log at $m$. Jensen transfers the centered upper tail.
+Consequently $\mathbb E U_n-\mathbb E U_m\le C_\gamma\sqrt{nj}$.
+
+For $r\in K$ choose $\gamma$ as in \eqref{s6:tails}. Since
+$m\ge n/2$, those lower tails give
+$\mathbb E U_l=l a_l+O_K(1)$ for $l=m,n$ by splitting at
+$\log N_l=3\gamma l$. Divide by $n$, absorbing the divisor change
+using boundedness. For arbitrary $r$ instead use the floor cost
+at most $\gamma n+\log 2$, first send $j/n$ to zero and then
+$\gamma$ to zero.
+\end{proof}
+
+\paragraph{A thin interval around any correlation.}
+Couple the games by the same $X,Y$, and let $\mathcal E(r)$ be
+the set of equilibrium support labels. For fixed $\gamma>0$
+and sufficiently small fixed $\eta>0$, put $D=n^{1-\eta}$.
+Uniformly for deterministic $r,r'\in[-1,1]$ with
+$|r-r'|\le e^{-12D}$, except with probability $O(e^{-n^\zeta})$
+for some $\zeta>0$,
+\begin{equation}\label{s6:thin}
+ |\mathcal E(r)\mathbin{\triangle}\mathcal E(r')|
+ \le e^{-D/10}\big(e^{\gamma n}+N_n(r)\big).
+\end{equation}
+Indeed $\|B(r)-B(r')\|\le e^{-5D}$ on the usual norm event
+since $|\sqrt{1-r^2}-\sqrt{1-(r')^2}|\le\sqrt{2|r-r'|}$.
+Use Theorem~\ref{ep6:margin} at both parameters, with support
+cutoff so small that excluded sizes contribute at most
+$e^{\gamma n/4}$. On a good label the perturbed contrast inverse
+has norm at most $2e^D$ by the inverse bound. The probability
+and score errors are therefore at most
+$\operatorname{poly}(n)e^{-4D}$, preserving every sign.
+Each directed loss is at most $2e^{-D/8}$ times its own floored
+count. The two counts differ by at most the sum of the losses,
+so moving the second-count contribution to the left gives
+\eqref{s6:thin}. On $K$ one can remove the floor there, increasing
+the right side by at most a factor two with the same type of
+exception, by \eqref{s6:tails} and sufficiently small $\gamma$.
+
+\section{Continuity through both endpoints}\label{e6:sec}
+
+The thin interval in \eqref{s6:thin} controls actual label lists.
+To compare exponential rates we can take an interval independent
+of dimension. The strategies may move within their original
+supports. The argument is not a map between equilibria: each equilibrium
+support pair of size at least $\delta n$ stays an equilibrium of a
+perturbed game with conditional probability at least
+$e^{-Cn\epsilon_s}$, with $\epsilon_s$ defined below
+(Proposition~\ref{e6:survive}). The covariance of the two tie systems after projection
+off constants stays nonsingular even at identical payoffs and at
+zero sum.
+
+\begin{theorem}\label{e6:main}
+The family $\{a_n:n\ge1\}$ is equicontinuous on $[-1,1]$.
+For any compact $K$ satisfying \eqref{eq:lower} and all sufficiently small $h>0$,
+\begin{equation}\label{e6:mod}
+ \limsup_{n\to\infty}
+ \sup_{\substack{r,r'\in K\\ |r-r'|\le h}}
+ |a_n(r)-a_n(r')|
+ \ \le\ C_K\sqrt{\frac{\log\log(1/h)}{\log(1/h)}} .
+\end{equation}
+For the common-input coupling, let $\mathcal U_n$ be the
+relatively open set of parameters where all support systems are
+regular, as specified below. For each $b>0$,
+\begin{equation}\label{e6:simul}
+ \Pr\left\{\sup_{r\in\mathcal U_n}
+                  (L_n(r)-a_n(r))> b\right\}
+       \le C_b e^{-c_b n}.
+\end{equation}
+Existence of the ordinary limit on any dense subset of $(-1,1)$
+implies uniform convergence of the means on the closed interval,
+including convergence at $r=1$.
+\end{theorem}
+
+Here regular means that all square active contrast systems are
+invertible, no active solution has a zero coordinate or an extra
+tie, and the rectangular contrast systems for more replies than
+support points have full column rank. These are strict conditions
+on finitely many minors and solutions. They hold almost surely at
+each deterministic parameter, and the count is locally constant
+there. Almost surely the complement of $\mathcal U_n$ in $[-1,1]$ is
+finite. Indeed with $r=\cos\phi$ each condition is the nonvanishing
+of a trigonometric polynomial in $\phi$, and this polynomial is not
+identically zero since it is nonzero at any fixed $\phi$ almost
+surely. Equation~\eqref{e6:simul} is one-sided. We make no assertion
+about a possibly infinite count exactly at random degeneracies.
+
+\subsection{Geometry at a fixed resolution}
+\begin{lemma}\label{e6:spectral}
+Fix $0<\delta\le1$ and $0<\varepsilon\le\sqrt\delta/10$.
+For all sufficiently large $n$, with probability at least
+$1-\exp(-\varepsilon^4 n^2/4)$, simultaneously for every
+$I,J$ with $|I|=|J|=k\ge\delta n$ and both $C=C_A,C_B$,
+\[
+ \frac{\#\{a:s_a(C)\le\varepsilon\sqrt n\}}{k-1}
+       \le \frac{9\varepsilon}{\sqrt\delta}.
+\]
+Here singular values are counted on the contrast spaces.
+The probability estimate is uniform in $-1\le r\le1$.
+\end{lemma}
+
+\begin{proof}
+For a fixed pair and either marginal, orthonormal contrast bases
+give a $d$ by $d$ standard Gaussian matrix $G$, $d=k-1$, by
+orthogonal invariance. Put $t=\varepsilon\sqrt n$ and
+$h=\lceil2t\sqrt d\rceil+1<d$ for all large $n$.
+Delete $h$ columns to obtain $W$. By interlacing of the Gram
+matrices, the number of singular values of $G$ at most $2t$ is
+at most
+\[
+ h+4t^2\operatorname{tr}(W^\top W)^{-1}.
+\]
+Each diagonal entry of the inverse Gram matrix is the reciprocal
+squared distance of its column to the span of the other columns,
+by the Schur complement. Conditionally on those columns the
+squared distance has law $\chi^2_{h+1}$, with reciprocal mean
+$1/(h-1)$ by direct integration. Thus the expected count is at most
+$h+4t^2(d-h)/(h-1)\le 4t\sqrt d+2$.
+
+Let $\phi$ equal one up to $t$, decrease linearly to zero at
+$2t$, and vanish thereafter. The sum $\sum_a\phi(s_a(G))$
+majorizes the desired count and has the preceding expectation
+bound. It is $\sqrt d/t$-Lipschitz in Frobenius norm by the
+Hoffman--Wielandt inequality applied to the symmetric dilation
+$\left(\begin{smallmatrix}0&G\\G^\top&0\end{smallmatrix}\right)$
+and Cauchy--Schwarz. Indeed the trace of the product of two
+symmetric matrices is the sum of the pairwise eigenvalue products
+weighted by the squared overlaps of the two eigenbases. This
+weight matrix is doubly stochastic, so rearrangement bounds the
+trace by the dot product of the ordered eigenvalues. Expanding
+the squared Frobenius distance gives the required inequality.
+Gaussian concentration bounds the probability
+of exceeding the mean by $t\sqrt d$ by $\exp(-t^4/2)$.
+On the complementary event the fraction is at most
+$6t/\sqrt d\le9\varepsilon/\sqrt\delta$ for large $n$.
+A union bound over at most $2\cdot4^n$ tests proves the claim.
+\end{proof}
+
+Fix a small noise amplitude $s>0$, put $H=\log(1/s)$,
+$\alpha=H^{-4}$ and $\epsilon_s=\log H/H$. Constants may depend
+on the minimum support fraction $\delta>0$. Take $n$ sufficiently
+large depending on $s,\delta$. Write $x,y$ for positive unit
+equilibrium directions on $I,J$, respectively, with $k\ge\delta n$.
+Unit slacks use these normalized directions, for example the
+common row score minus $A_{iJ}y$ for $i\notin I$.
+
+\begin{lemma}\label{e6:geo}
+Off an event of probability $C_s e^{-c n}$, simultaneously over
+all correlations and all such labels,
+\begin{enumerate}
+\item $\|X\|+\|Y\|\le C\sqrt n$, and each contrast matrix has
+at most $C\sqrt\alpha\, n$ singular values below $\sqrt{\alpha n}$.
+\item On each side the overlap with the normalized active constant
+is at least a fixed $c>0$. At most $Cn/H$ active coordinates
+on each side are below $\sqrt{s}/\sqrt n$. At most $Cn/H$
+unused slacks on each side are below $\sqrt{s}$.
+\end{enumerate}
+The constants $c,C$ do not depend on $s$.
+\end{lemma}
+\begin{proof}
+Use Gaussian norm tails and write $r=\cos\phi$, $0\le\phi\le\pi$.
+On the norm event the matrices are $C\sqrt n$-Lipschitz in angle.
+Apply Lemma~\ref{e6:spectral} at twice the threshold on a
+sufficiently fine fixed mesh.
+
+Consider one marginal score matrix $M$ in row orientation.
+Write $z$ for its opposing unit direction and $t=\sqrt s$.
+If $a$ specified active coordinates have magnitude below
+$t/\sqrt n$, the vector is within $2t$ of a unit vector on the
+remaining coordinates. Use a $t$-net there of size at most
+$(C/t)^{k-a}$ and a mesh of angles with spacing $t$.
+A net point has active score contrasts of norm at most
+$Ct\sqrt n$. At a fixed point these are $k-1$ standard normals in
+contrast coordinates, giving probability at most
+$(C_\delta t)^{k-1}$ by the ball volume. For $a$ specified extra
+nearly tied rows, instead use a net of size $(C/t)^k$ and project
+all $k+a$ scores off the common constant. The bound now has
+exponent $k+a-1$. A union over supports, specified subsets,
+angles and both players costs at most $C^n C/t$ besides the nets.
+Thus $a=\lceil C_0 n/H\rceil$ suffices for large $C_0$.
+Repeating the coordinate argument at a fixed small $t_0$ with
+$a=\lfloor\delta n/2\rfloor$ gives the overlap bound by positivity.
+\end{proof}
+
+\paragraph{The determinant of an original label.}
+For comparison only, the next corollary applies at any fixed
+correlation; no later proof uses it.
+Together with Theorem~\ref{ep6:margin} it controls the determinant
+on all but a vanishing relative mass of large labels. The
+conditional determinant bound needed for a new game is separate.
+\begin{corollary}\label{e6:logdet}
+For fixed $\delta>0$, $1\le D=o(n)$ and some $c>0$, with probability
+at least $1-e^{-cn}$ the following estimate holds simultaneously for
+both matrices and every pair of supports in Lemma~\ref{e6:spectral}
+whose corresponding least contrast singular value is at least
+$e^{-D}$. With $d=k-1$,
+\[
+ \log|\det(C/\sqrt n)|
+   =\frac d2\big(\log(d/n)-1\big)
+       +O_\delta\big(n^{7/8}\log n+\sqrt{nD}\big).
+\]
+The determinant uses orthonormal contrast bases.
+\end{corollary}
+
+\begin{proof}
+Write the singular values of a fixed $G$ in increasing order and
+set $a=n^{-1/8}$. The proof of Lemma~\ref{e6:spectral} applies with
+$\varepsilon=a$, since $a^4n^2=n^{3/2}$. Hence the count below
+$a\sqrt n$ is $O_\delta(n^{7/8})$ simultaneously, and its expectation
+for a fixed pair obeys the same bound. The clipped logarithmic sum
+\[
+ H(G)=\sum_{l=1}^d\log\max\{a,s_l(G)/\sqrt n\}
+\]
+is $1/a$-Lipschitz. Gaussian concentration and a union bound control
+all deviations from the respective means by $n^{7/8}$ except on
+an event of probability $\exp(-\Omega(n^{3/2}))$.
+
+For the mean, Gram--Schmidt gives
+$\mathbb E\log|\det(G/\sqrt n)|=\frac12\sum_{j=1}^d
+\mathbb E\log(\chi_j^2/n)$. For $j>2$ the expected logarithm of
+$\chi_j^2$ lies between $\log(j-2)$ and $\log j$ by Jensen applied
+to the reciprocal and to the variable itself. The first two means
+are finite, so Stirling's formula gives the claimed main term up to
+$O(\log n)$. Clipping adds the integral over $v\ge-\log a$ of the
+expected count below $e^{-v}\sqrt n$. Up to $4\log n$ this costs
+$O_\delta(n^{7/8}\log n)$. Beyond that point a least singular value
+below $e^{-v}\sqrt n$ forces one column within $ne^{-v}$ of the
+span of the others by taking a largest coordinate of a right singular
+vector. The normal small-ball bound and a union over columns give
+expected count at most $C n^3e^{-v}$, with negligible integral.
+
+Finally, except with probability $e^{-\Omega(n)}$, simultaneously
+for all the matrices and all $l$,
+\[
+ s_l(G)/\sqrt n\ \ge n^{-3}\exp(-10n/l^2).
+\]
+Indeed let $V$ have orthonormal columns spanning the bottom $l$
+right singular space and take an $l$-row minor $V_S$ of maximal
+absolute determinant. Each entry of $V V_S^{-1}$ is bounded by
+one by Cramer's rule. Projecting orthogonally off the columns of
+$G$ outside $S$ gives
+\[
+ \|\operatorname{proj} G_S\|_{\rm F}
+ =\|\operatorname{proj} G V V_S^{-1}\|_{\rm F}
+ \le s_l(G)\sqrt{dl}.
+\]
+For a fixed $S$ this projected norm is $\chi_{l^2}$ by conditioning
+on the remaining columns. Failure of the displayed singular value
+bound makes each of $l^2$ standard normals in an orthonormal basis
+at most $n^{-3/2}\exp(-10n/l^2)$ in absolute value. The probability
+is at most $e^{-10n}$ for a fixed minor. A union over at most
+$2\cdot4^n 2^n$ minors suffices.
+
+On the stated margin event the clipping error is consequently
+bounded by $O_\delta(n^{7/8}\log n)$ plus
+$\sum_{l\ge1}\min\{D,10n/l^2\}=O(\sqrt{nD})$ by splitting at
+$\sqrt{n/D}$. This proves the estimate.
+\end{proof}
+
+\subsection{Determinants after the two tie constraints}\label{d6:sec}
+
+\begin{lemma}\label{d6:det}
+Let $k\ge\delta n$, $d=k-1$, $e=k^{-1/2}\mathbf1$, and
+$P=\mathrm{Id}-ee^\top$. Use $d$-dimensional orthonormal bases for
+contrast matrices $C_M=PMP$. Let $x',y'$ be unit vectors with
+$e^\top x',e^\top y'\ge c>0$. For deterministic $k$ by $k$ matrices
+$A,B,\mu_A,\mu_B$, put
+\[
+ A'=\mu_A+sH_1,\qquad
+ B'=\mu_B+s(r'H_1+\sqrt{1-(r')^2}H_2),
+ \qquad -1\le r'\le1 ,
+\]
+where $H_1,H_2$ are independent standard Gaussian matrices.
+Condition on $\mathcal T=\{PA'y'=0,\ P(B')^\top x'=0\}$
+by Gaussian disintegration. Put
+$\alpha=(\log(1/s))^{-4}$ for sufficiently small $s>0$.
+For $M=A,B$ suppose $\|C_M\|_{\rm op}\le K\sqrt n$ and
+\[
+ \|\mu_M-M\|_{\rm op}\le K s\sqrt n,\qquad
+ \#\{i:\sigma_i(C_M)<\sqrt{\alpha n}\}\le K\sqrt\alpha\, n .
+\]
+Then for either $M$, uniformly in the correlation and the indicated
+vectors and matrices,
+\begin{align}
+ \mathbb E[\log|\det C_{M'}|\mid\mathcal T]
+ &\ge \sum_{i=1}^d\log\sqrt{\sigma_i(C_M)^2+\alpha^2 n}
+       -\frac{C n}{\log(1/s)}
+       -C\log(n/s) \nonumber\\
+ &\qquad {}-2\log(1+\|C_M\|_{\rm op}/\sqrt n).
+ \label{d6:bound}
+\end{align}
+Here $C$ depends only on $\delta,c,K$. In particular on the usual
+operator norm event the error divided by $n$ vanishes as first
+$n\to\infty$, then $s\downarrow0$. The same bounds add for the
+logarithm of the absolute determinant product.
+\end{lemma}
+
+\begin{proof}
+In the Gaussian input space, a linear combination of the two
+constraints has squared norm after removing the factor $s^2$ equal to
+\[
+ \|u\|^2+\|v\|^2+2r'(u^\top x')(v^\top y'),\qquad u,v\perp e .
+\]
+This is at least $c^2(\|u\|^2+\|v\|^2)$, so disintegration is
+nonsingular also at either endpoint. Regression changes each
+payoff mean by a matrix in the span of $u(y')^\top$ and $x'v^\top$
+as $u,v$ vary over contrasts. Every element of this span has rank
+at most two, including after compression.
+
+The conditional covariance of either contrast block lies between
+$c^4s^2\mathrm{Id}$ and $s^2\mathrm{Id}$ in the Frobenius metric.
+Indeed for a contrast test matrix $L=PLP$ compute the residual
+variance by subtracting an arbitrary linear combination of the
+constraints from the Gaussian linear form. Project both input
+coefficient matrices on the left off $x'$ and on the right off $y'$.
+This annihilates every subtracted term. The remaining combined
+squared norm after removing $s^2$ is
+$\|P_{(x')^\perp} L P_{(y')^\perp}\|_F^2\ge c^4\|L\|_F^2$,
+since either projection has gain at least $c$ on $e^\perp$.
+This lower covariance bound persists for unexposed orthonormal
+coordinates after conditioning on the others, by the same
+minimum-residual-variance characterization.
+
+Normalize by $\sqrt n$ and write
+$Z=C_{M'}/\sqrt n=D+W$ with conditional mean $D$ and centered
+Gaussian $W$. Let $a_i=\sigma_i(C_M)/\sqrt n$ in decreasing order.
+By the rank-two perturbation inequality and the norm hypothesis,
+$\sigma_i(D)\ge a_{i+2}-Ks$ for $i\le d-2$.
+Multiply $Z$ on the left by a deterministic orthogonal change
+to the ordered left singular basis of $D$.
+Write $m=\#\{i:a_i<\sqrt\alpha\}+2$ and $l=d-m$,
+taking $s$ sufficiently small and $n$ large that $l\ge1$.
+The first $l$ rows of the transformed mean have singular values
+$\sigma_i(D)$, $1\le i\le l$. With probability at least $1-e^{-c_1 n}$
+one has $\|W\|_{\rm op}\le C_1s$ by $1/4$-nets and the upper
+covariance bound. On that event the log volume $V$ of the first
+$l$ rows of $Z$ satisfies
+\[
+ V\ge \sum_{i=3}^{l+2}\log\sqrt{a_i^2+\alpha^2}
+              - C_2 n(s/\sqrt\alpha+\alpha),
+\]
+by singular-value perturbation of the rectangular block and
+$a_i\ge\sqrt\alpha$ in the sum.
+
+Here are details controlling the complement and the remaining
+rows. Reveal rows in order and denote by $R_j$ the distance from
+the current row to its predecessors when the complementary
+dimension is $j$. Given the earlier rows, the projected Gaussian
+has covariance at least $c^4s^2\mathrm{Id}/n$. Its maximum density
+times a ball volume gives
+\[
+ \Pr\{R_j\le z s\sqrt{j/n}\mid\text{earlier rows}\}
+ \le (C_3 z)^j,\qquad z>0 .
+\]
+Consequently $\mathbb E\log R_j\ge\log(s\sqrt{j/n})-C_4$ and
+$\|(\log R_j)_-\|_2\le C_4\log(n/s)$. Gram--Schmidt gives
+$\|V_-\|_2\le C_4 n\log(n/s)$.
+In passing the displayed bound on $V$ to expectation, one may
+first truncate its target summands from above at
+$\log(1+\|C_M\|_{\rm op}/\sqrt n)$, already an upper bound.
+The exceptional cost by Cauchy--Schwarz is at most
+\[
+ C_5 n e^{-c_1 n/2}\big[\log(n/s)+
+                \log(1+\|C_M\|_{\rm op}/\sqrt n)\big].
+\]
+For the last $m$ rows the total expected log distance is at least
+\[
+ m\log s+\tfrac12\log(m!/n^m)-C_4m
+ \ge -m\{\log(1/s)+\tfrac12\log(n/m)+C_6\}.
+\]
+The corresponding omitted bottom target summands are nonpositive.
+The two omitted top summands cost at most
+$2\log(1+\|C_M\|_{\rm op}/\sqrt n)$.
+Since $m\le K\sqrt\alpha\,n+2$, the loss from the last rows is
+$O(n/\log(1/s)+\log(n/s))$. Restoring the $d\log\sqrt n$
+normalization proves the assertion.
+\end{proof}
+
+
+\subsection{Moving both strategies within a label}
+
+\begin{proposition}\label{e6:survive}
+Fix inputs satisfying Lemma~\ref{e6:geo} and take $|r-r'|\le s^4$.
+With $t=\sqrt{1-s^2}$ and independent fresh standard Gaussian
+matrices $U,V$, form
+\[
+ A'=tX+sU,\qquad B'=tB(r')+s(r'U+\sqrt{1-(r')^2}\,V).
+\]
+For each old label of size at least $\delta n$ at $r$, the
+conditional probability that the same supports are an equilibrium
+of the updated game is at least $\exp(-C n\epsilon_s)$.
+This holds uniformly for fixed small $s$ and all sufficiently
+large $n$. All new probabilities and unused slacks must be positive.
+\end{proposition}
+\begin{proof}
+Use score matrices $M_1=A$, $M_2=B(r)^\top$ and write $\mu_i$
+for the corresponding means in the updated game. We have
+$\|\mu_i-M_i\|\le C s^2\sqrt n$ by the square root bound.
+Set $z_1=y$, $z_2=x$. Suppress restrictions to the active square
+when taking contrasts. On each side put $C_i=PM_iP$, and use
+the affine chart
+\[
+ z_i'=z_i+w_i,\qquad w_i\perp e,\qquad e=k^{-1/2}\mathbf1 .
+\]
+The sum is fixed and positive, so these charts give exactly the
+strategies on the given supports after normalization by their sums.
+
+\paragraph{The density formula.}
+Put $a_i=\|z_i'\|$, $u_i=z_i'/a_i$, and $b_i=P\mu_i z_i'$.
+The contrast residuals of the two new score matrices at these
+directions have means $b_i$ and covariance $s^2$ times
+\[
+ \begin{pmatrix}a_1I&0\\0&a_2I\end{pmatrix}
+ R
+ \begin{pmatrix}a_1I&0\\0&a_2I\end{pmatrix},\qquad
+ R=\begin{pmatrix}
+ I&r'(Pu_2)(Pu_1)^\top\\
+ r'(Pu_1)(Pu_2)^\top&I
+ \end{pmatrix}.
+\]
+We will have $1/2\le a_i\le2$ and $e^\top u_i\ge c$.
+Thus $R\succeq c^2 I$, $\det R\le1$, and the correction from
+$R^{-1}-I$ in the density exponent is at most
+$C s^{-2}\sum_i |u_{3-i}^\top b_i|^2$ in absolute value.
+Indeed with $E=R-I$ use $R^{-1}-I=-E+ER^{-1}E$.
+
+Write $p_w(0)$ for the density at zero of these contrasts.
+On integrating over an open bounded part of the chart where
+$z_i'>0$, the probability of an equilibrium there equals
+\begin{equation}\label{e6:rice}
+ \int p_w(0)\,\mathbb E\left[
+ |\det C_{A'}\det C_{B'}|\prod_{\rm unused}\Phi(T_l)
+                  \ \middle|\ \mathcal T_w\right]\,dw_1\,dw_2 .
+\end{equation}
+Here $\mathcal T_w$ sets both contrasts to zero. This is a
+Kac--Rice formula for the affine Gaussian contrast map
+\cite{azaiswschebor}; we verify it directly. Given the
+active matrices the unused tests are independent, with $T_l$
+equal to the realized active tie minus the corresponding unused
+mean score, divided by $sa_i$. They involve disjoint fresh cells
+even at either endpoint. To verify the formula approximate
+a delta mass on the contrasts by a normalized small ball. For
+each realization the affine contrast map has absolute Jacobian
+$|\det C_{A'}\det C_{B'}|$ and a unique zero almost surely. Change
+of variables bounds the weighted integral by one. In this
+approximation use the active score average as the tie. On compact
+regions of nonsingular covariance, Gaussian conditioning gives
+continuity in the pinned residual and bounded determinant moments
+at fixed dimension. Integrating first in the Gaussian matrices
+therefore gives the right side in the limit. Without the exterior
+factors this also bounds the probability of a zero in an open set
+by the integral there, by Fatou. Thus a null boundary carries
+zero probability by shrinking open neighborhoods. Change of
+variables and dominated convergence give the claimed equality
+for the regions below.
+
+\paragraph{A region of sufficient volume.}
+For each side take a centered Gaussian $v_i$ on the contrast space
+with covariance $s^2 D_i^{-1}$, independently, where
+$D_i=C_i^\top C_i+\alpha^2 nI$. Let $E_i$ be the set of old
+coordinates below $\sqrt{s/n}$. Add a deterministic contrast $d_i$
+equal to $s/\sqrt n$ on $E_i$, with the constant negative
+compensation on its complement. Thus $\|d_i\|\le Cs/\sqrt H$.
+Use $w_i=d_i+v_i$. Impose the following symmetric slabs on $v_i$.
+\begin{enumerate}
+\item Require $|(v_i)_j|<s/(2\sqrt n)$ on $E_i$ and
+$|(v_i)_j|<\sqrt{s/n}/2$ elsewhere.
+\item On each unused row $l$ of $M_i$, require
+$|(M_i v_i)_l|<s$ if its old unit slack is below $\sqrt{s}$,
+and $|(M_i v_i)_l|<\sqrt s/4$ otherwise.
+\item Require $|z_{3-i}^\top C_i v_i|<s$ and
+$|e^\top M_i v_i|<s$ on the active square.
+Also impose $|\langle C_i v_i,P\mu_i(z_i+d_i)\rangle|
+<s\|P\mu_i(z_i+d_i)\|$ when the vector on the right is nonzero.
+\end{enumerate}
+Each coordinate has standard deviation at most $s/(\alpha\sqrt n)$,
+and each row test including the constant combination has standard
+deviation at most $Cs/\alpha$. Unit projections of $C_i v_i$
+have standard deviation at most $s$. The probability of all these
+slabs is at least $\exp(-Cn\epsilon_s)$. Indeed the centered
+Gaussian slab inequality \cite{sidak} bounds it below by the product of
+individual probabilities. To recall the proof, conditional on
+a standard normal coordinate the probability of a symmetric convex
+set is even and log concave by marginalization of a log concave function \cite{prekopa}. It decreases in the absolute coordinate, hence conditioning
+on a centered interval can only increase it. Rotate and iterate,
+also for a singular Gaussian represented on its support.
+Only $O(n/H+1)$ intervals can cost a factor as small as $c\alpha$.
+The others cost at most $C\exp(-c\alpha^2/s)$ each in negative log.
+In addition require
+\[
+ \|v_i\|<3s/\alpha,\qquad \|C_i v_i\|<3s\sqrt n .
+\]
+Their failure probability is at most $C e^{-c n}$ by the Gaussian
+length bound, so the lower estimate persists for small $s$.
+Call the resulting region $\mathcal V$. It gives strictly positive
+directions, with $|a_i-1|\le Cs/\alpha$ and constant overlap
+bounded below. Its boundary has measure zero.
+
+\paragraph{The active density and its normalization.}
+On $\mathcal V$ write
+\[
+ b_i=C_i v_i+g_i+P(\mu_i-M_i)v_i,\qquad
+ g_i=P\mu_i(z_i+d_i),\quad
+ \|g_i\|\le C s\sqrt{n/H}.
+\]
+This uses the old ties. The last slab bounds the cross product
+with $g_i$. Squaring gives, for large $n$ at fixed $s$,
+\[
+ a_i^{-2}\|b_i\|^2
+ \le \|C_i v_i\|^2+C s^2 n/H,\qquad
+ |u_{3-i}^\top b_i|\le Cs\sqrt{n/H}.
+\]
+Indeed the remaining perturbation has norm at most
+$Cs^3\sqrt n/\alpha$, and $\|u_i-z_i\|\le Cs/\alpha$.
+The cross projection uses the third set of slabs.
+For $d=k-1$, the prefactor $(a_1a_2)^{-d}$ costs at most
+$Cns/\alpha=O(n/H)$ in the negative log. We obtain
+\[
+ p_w(0)\ge (2\pi s^2)^{-d}\exp\left(
+   -\sum_i v_i^\top D_i v_i/(2s^2)-Cn/H\right).
+\]
+By Lemma~\ref{d6:det}, applied with unit inputs $u_2,u_1$, the
+conditional expected logarithm of the product of the two absolute
+determinants is at least
+$\tfrac12\sum_i\log\det D_i-Cn/H$. We have absorbed
+$O(\log(n/s))$ at fixed $s$ and large $n$.
+These determinant factors are precisely the ones needed to
+normalize the two Gaussian densities for $v_i$.
+
+\paragraph{Unused scores.}
+Let $\Delta_i$ be the difference between the realized active tie
+and the old unit tie. Under $\mathcal T_w$,
+\begin{equation}\label{e6:tie}
+ \mathbb E[\Delta_i^2\mid\mathcal T_w]\le C s^2/H .
+\end{equation}
+In fact the mean score before conditioning changes by at most
+$Cs/\sqrt H$, by the $e^\top M_i v_i$ slab, the bound on
+$\|d_i\|$ and division by $\sqrt k$.
+The noise of the active average has variance $s^2a_i^2/k$
+before conditioning and no larger variance afterwards. Its
+covariance with the same-side contrast vanishes. With the
+opposite contrast its covariance, after normalizing both noises,
+is a bounded multiple of $Pu_i$. Regression with $R^{-1}$
+therefore shifts the mean by at most
+$C\sum_j|u_{3-j}^\top b_j|/\sqrt k$. This proves \eqref{e6:tie}.
+
+The vector of changes in unused mean scores is the restriction
+of $M_i v_i+M_i d_i+(\mu_i-M_i)z_i'$. The last two terms have
+combined squared norm at most $Cs^2 n/H$. By the unused slabs
+each standardized argument $T_l$ is at least $-2-|h_l|$
+on the $O(n/H)$ small slacks and at least
+$1/(4\sqrt s)-|h_l|$ elsewhere, with
+$\sum_l\mathbb E[h_l^2\mid\mathcal T_w]\le Cn/H$.
+Here $h_l$ accounts for the last two terms and the common tie change.
+The elementary bound $-\log\Phi(z)\le C(1+z_-^2)$ handles
+the first group. In the second group, if $|h_l|\le1/(8\sqrt s)$
+the cost is at most $C e^{-c/s}$, and otherwise it is at most
+$C h_l^2$. Thus the total conditional expected negative log cost
+is at most $Cn/H$.
+
+Apply Jensen to the logarithm of the full product in
+\eqref{e6:rice}. No independence between determinants and ties
+is used. Translating from $w_i$ back to $v_i$ now bounds the
+integral below by $e^{-Cn/H}\Pr\{\mathcal V\}$.
+This proves Proposition~\ref{e6:survive}.
+\end{proof}
+
+\subsection{Transferring a count and taking a supremum}
+\begin{proof}[Proof of Theorem~\ref{e6:main}]
+Let $Q=q+N_n$, $q=e^{\gamma n}$ with fixed $\gamma>0$.
+Choose $\delta$ so that small supports contribute at most
+$e^{\gamma n/4}$. The updated count plus the same floor is $Q'$.
+Sum the survival probabilities over the old large labels, counting
+the floor as always preserved. The preserved mass is bounded
+by $Q$ and has conditional mean at least $Q e^{-Cn\epsilon_s}/2$.
+Thus with conditional probability at least $e^{-C'n\epsilon_s}$
+on good inputs,
+\begin{equation}\label{e6:count}
+ \log Q'\ge\log Q-C'n\epsilon_s .
+\end{equation}
+Neither independence nor a second moment among labels is needed.
+The constants are uniform over the prescribed correlation pair.
+
+For deterministic $r,r'$ the updated game is an ordinary game
+at $r'$. With probability at least $1/2$ the original game has
+good geometry and $\log Q\ge\mathbb E\log Q-C_\gamma\sqrt n$.
+Intersect with \eqref{e6:count} and apply the upper tail from
+\eqref{ep6:entropybd} to $\log Q'$. This gives
+\[
+ \mathbb E\log Q-\mathbb E\log Q'
+ \le C_\gamma(\sqrt n+n\epsilon_s+n\sqrt{\epsilon_s}).
+\]
+Reverse the parameters. On $K$, remove the floor at vanishing
+normalized cost with the common small $\gamma$ from
+Section~\ref{s6:sec}. This proves \eqref{e6:mod} with $h=s^4$.
+On the full interval first take $\gamma$ arbitrarily small,
+then $s$ small depending on $\gamma$. Each finite-size mean is
+continuous on the closed interval by regularity at a fixed
+parameter, the common-input coupling and bounded convergence.
+This proves equicontinuity for the entire family.
+
+For \eqref{e6:simul} fix $\gamma<b/8$.
+If a regular parameter witnesses the strict event then a
+rational one does by local constancy and continuity of $a_n$.
+Choose the first such witness in a fixed enumeration. Take a
+deterministic mesh with spacing at most $s^4$ and choose the
+nearest mesh point $r'$ to that witness. By equicontinuity the
+means differ by at most $b/8$ for small enough $s$. Apply
+\eqref{e6:count} conditionally to the chosen pair on good inputs,
+using the same fresh $U,V$ at every mesh point. With conditional
+probability at least $e^{-C'n\epsilon_s}$ some updated mesh
+logarithm divided by $n$ exceeds its own floored mean by $b/2$,
+for all sufficiently large $n$. Each fixed mesh point has
+unconditional probability at most $C e^{-c_{\gamma,b}n}$ of
+this event. Choose $s$ small enough that $C'\epsilon_s<c_{\gamma,b}/2$.
+Union over the fixed mesh and add the exponentially small
+geometric exception. This proves \eqref{e6:simul} without
+assuming that an adaptively selected updated game has the
+ordinary law.
+
+Finally the equicontinuous bounded means are uniformly Cauchy
+whenever they converge on a dense interior set, by finite nets.
+Convergence in probability and in every finite $L^p$ follows
+at the endpoints as well. Almost sure convergence along every
+prescribed sequence $r_n\to r$ under any coupling follows from
+Theorem~\ref{ep6:concentration} and continuity of the limit.
+\end{proof}
+
+\begin{corollary}\label{e6:powers}
+Extend $b_n(0,r)=a_n(r)$. For every finite $T>0$ the family
+$b_n(\tau,r)$ is jointly equicontinuous on $[0,T]\times[-1,1]$.
+\end{corollary}
+\begin{proof}
+For $\tau\in[\tau_*,T]$, $\tau_*>0$, repeat
+Lemma~\ref{e6:geo} with failure probability at most
+$e^{-(1+T\log4)n}$ for large $n$. This is possible by increasing
+the norm constant and the constant in the count of small
+coordinates and slacks, decreasing the overlap constant, and
+then taking $s$ small. The net powers and the spectral bound
+give any prescribed exponential rate in this order. Take
+$\gamma<\log4$ and integrate \eqref{e6:count} to obtain
+\[
+ \mathbb E (Q')^\tau
+ \ge e^{-C(1+T)n\epsilon_s}
+       \left(\mathbb E Q^\tau-2^T e^{-n}\right).
+\]
+Removing the floor changes the normalized log moment by at most
+$\gamma+(\log2)/n$. Reverse the comparison and let $\gamma$
+be arbitrarily small. Variation in $\tau$ away from zero is
+uniformly controlled since $\tau b_n(\tau,r)$ is
+$\log4$-Lipschitz there by boundedness of $L_n$.
+Theorem~\ref{ep6:exp} handles $\tau$ near zero, and the finitely
+many small dimensions use continuity as before.
+\end{proof}
+
+No limit of the derivatives of a subsequential moment function
+away from zero has been assumed. The corollary does not identify
+the slope at zero from the value at power one.
+
+\subsection{Application of pointwise growth estimates}
+This application uses one additional input. For each fixed $r>-1$
+suppose there are $d_r,e_r>0$ for which
+\begin{equation}\label{eq:comp}
+ \Pr\{d_r\le L_n(r)\le\beta(r)-e_r\}\longrightarrow1,\qquad
+ b_n(1,r)\longrightarrow\beta(r).
+\end{equation}
+These are the pointwise growth and mean results of our companion
+text: Theorem~1 (exponential growth and separation, for each fixed
+$-1<r\le1$) and Theorem~5 (the exponent of the mean, for each fixed
+$-1\le r\le1$) of its version~1.1 \cite{companion}. We state the
+input separately to distinguish its role from the concentration,
+exponential upper tail and equicontinuity proved above.
+
+\begin{corollary}[A uniform gap from the mean count]\label{e6:gap}
+Under \eqref{eq:comp}, on each compact $K\subset(-1,1]$ there is $a>0$ such that for
+all large $n$,
+\[
+ \inf_{r\in K} a_n(r)\ge a,\qquad
+ \Pr\left\{\exists r\in K\cap\mathcal U_n:
+       N_n(r)\ge e^{-an}\mathbb E N_n(r)\right\}
+      \le C e^{-c n}.
+\]
+Thus even a regular parameter selected after seeing both input
+matrices obeys the upper separation, provided it lies in $K$.
+The denominator at that parameter is the deterministic mean
+function evaluated there.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:comp} and boundedness,
+$\liminf_n a_n(r)>0$ and
+$\liminf_n(b_n(1,r)-a_n(r))>0$ at each $r\in K$.
+Joint equicontinuity and a finite cover of $K$ give one
+positive lower bound $3a$ on both quantities for all large $n$.
+On the indicated event some regular $r$ has
+$L_n(r)-a_n(r)\ge2a$. Apply \eqref{e6:simul}. The event is
+measurable in the completed law, for instance by exhausting each
+open regularity condition by closed bounds on the finitely many
+nonvanishing quantities and projecting over the compact parameter set.
+\end{proof}
+
+In particular \eqref{eq:comp} supplies \eqref{eq:lower} on each
+compact $K\subset(-1,1]$. The bounds in \eqref{s6:tails} and
+\eqref{e6:mod}, and \eqref{s6:bands} under the weighted versions
+sketched in Section~\ref{s6:sec}, therefore apply up to identical
+payoffs. At $r=1$ this gives $\operatorname{Var}L_n(1)\le C/n$
+for the entire sequence. The qualitative concentration statement
+at that endpoint follows directly from Theorem~\ref{main:conc}
+even without \eqref{eq:comp}.
+\section{What concentration determines}\label{sec:conclusions}
+
+The sequence $a_n$ has a uniformly convergent subsequence along
+every sequence of dimensions by boundedness and equicontinuity.
+Every such limit is continuous, vanishes at $-1$, and governs the
+log count along its subsequence. The possible dependence on the
+subsequence is precisely the remaining question.
+
+\begin{corollary}\label{cor:dense}
+The following assertions are equivalent.
+\begin{enumerate}
+\item The means $a_n(r)$ converge at every member of some dense
+subset of $(-1,1)$.
+\item The means converge uniformly on $[-1,1]$ to a continuous
+function $a$.
+\item For each $r\in[-1,1]$ and each deterministic $r_n\to r$,
+the variables $L_n(r_n)$ converge in probability to a deterministic
+limit depending only on $r$.
+\end{enumerate}
+If they hold, the convergence in the third assertion is almost
+sure under any coupling across dimensions.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{main:continuity}, for each tolerance one can choose a
+finite net from the dense set on which a Cauchy estimate implies a
+uniform Cauchy estimate on the closed interval, with an arbitrarily
+small increase in tolerance. This gives the second assertion.
+Now $|a_n(r_n)-a(r)|\le\|a_n-a\|_\infty+|a(r_n)-a(r)|$.
+Theorem~\ref{main:conc} proves the third assertion and its almost
+sure version. Boundedness at each constant sequence gives the first.
+\end{proof}
+
+\paragraph{The size of the count.}
+For each fixed $h>0$, with probability tending to one,
+\[
+ \exp(n(a_n(r)-h))\le N_n(r)\le\exp(n(a_n(r)+h))
+\]
+uniformly in the sense of Theorem~\ref{main:conc}. This statement
+permits large multiplicative fluctuations. In particular it does
+not imply $N_n/\mathbb E N_n\to1$. Under the growth input
+\eqref{eq:comp}, Corollary~\ref{e6:gap} gives
+$N_n(r)\le e^{-an}\mathbb E N_n(r)$ with probability at least
+$1-Ce^{-cn}$, uniformly for $r$ in each compact subset $K$ of $(-1,1]$, with $a=a_K>0$. Establishing a unique
+subsequential mean function would determine the exponential scale
+of a typical count everywhere.
+
+\subsection*{Finite checks}
+The accompanying programs are finite tests of the algebra; they
+prove nothing. The program \texttt{check\_projection.py} checks the
+rank-one update on 60 rational examples, and \texttt{chart\_check.py}
+checks 60 joint Gaussian regression identities and 12 Jacobian
+identities for the fixed-sum coordinates. The third program,
+\texttt{count\_examples.py}, enumerates all pairs of supports of
+equal size in 40 four-action games with integer inputs.
+For example, the same input pair (index 7, seed 69380453) gives
+the counts below. Each column indexed by $k$ gives the number of equilibria
+with exactly $k$ active actions on each side.
+\begin{center}
+\begin{tabular}{@{}r rrrr r@{}}
+\toprule
+$r$ & $k=1$ & $k=2$ & $k=3$ & $k=4$ & Total\\
+\midrule
+$-1$    & 0 & 0 & 1 & 0 & 1\\
+$-9/20$ & 0 & 1 & 0 & 0 & 1\\
+$0$     & 0 & 1 & 0 & 0 & 1\\
+$1$     & 3 & 3 & 1 & 0 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $r=-9/20$, positive rescaling of the column payoffs gives
+$-9X+\sqrt{319}\,Y$, so signs can be checked exactly. The example
+illustrates how both multiplicity and the support profile can
+change. The integer inputs serve only to test the algebra. The
+Gaussian tail bounds follow from the analytic arguments above.
+\section{How this work was carried out}\label{sec:howdone}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and Claude Fable~5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text without computer assistance, using no result of our other texts (standard published tools are cited where they are used):} Theorems~\ref{main:conc} and~\ref{main:continuity}; Lemma~\ref{ep:smallval} and Corollary~\ref{lem:intermediate}; Theorem~\ref{ep6:margin}, Lemma~\ref{lem:sep6} and Claims~\ref{mg:forward} and~\ref{mg:reverse}; Theorem~\ref{ep6:concentration}; Theorem~\ref{ep6:exp} and Corollary~\ref{ep6:tau}; the bounds \eqref{s6:tails}, \eqref{s6:change} and \eqref{s6:thin} and Proposition~\ref{s6:dim}; Theorem~\ref{e6:main}, Lemmas~\ref{e6:spectral}, \ref{e6:geo} and~\ref{d6:det}, Corollary~\ref{e6:logdet} (not used later), Proposition~\ref{e6:survive} and Corollary~\ref{e6:powers}; Corollary~\ref{cor:dense}. \emph{Proved given public statements of another text:} Corollary~\ref{e6:gap} and the remarks after it, given the input \eqref{eq:comp}, which is supplied by Theorems~1 and~5 of version~1.1 of our text \cite{companion} (both proved there without computer assistance; not yet peer reviewed). \emph{Sketch only:} the weighted versions of Theorems~\ref{ep6:margin}, \ref{ep6:concentration} and~\ref{ep6:exp} described in the paragraph on deterministic support weights in Section~\ref{s6:sec}; the bound \eqref{s6:bands} is proved given these weighted versions, and no other statement uses it. \emph{Tests only, not proofs:} the three programs of Section~\ref{sec:conclusions} (\texttt{check\_projection.py}, \texttt{chart\_check.py}, \texttt{count\_examples.py}) are finite tests of algebraic identities and of exact counts in small examples; they prove nothing.
+
+\textbf{Limits:} The model has independent cells and standard Gaussian payoffs with a common within-cell correlation $r\in[-1,1]$. We do not prove that the means $a_n(r)$ converge; Corollary~\ref{cor:dense} reduces their convergence on $[-1,1]$ to convergence on a dense subset of $(-1,1)$. The simultaneous bound over correlations in Theorem~\ref{main:continuity} concerns upward deviations only and regular correlations only; no simultaneous lower bound is claimed. The exponent $\nu$ of the lower tail and the constants are not computed, and no claim of optimality is made. The modulus \eqref{e6:mod} and the quantitative bounds marked by $K$ are stated under the lower bound \eqref{eq:lower}, which this text does not prove; on compact subsets of $(-1,1]$ it follows from the companion text through \eqref{eq:comp}. The bound \eqref{s6:bands} rests on a sketch. The proofs have not been checked by a proof assistant.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{\repourl}, in the folders \texttt{code} and \texttt{results}; the file \texttt{README.md} there gives the command for each program and the environment. Section~\ref{sec:conclusions} describes what each program checks.\par}
+\clearpage
+\begingroup
+\small
+\begin{thebibliography}{20}
+\setlength{\itemsep}{4pt}
+\bibitem{abbemontanari} E. Abbe and A. Montanari (2014). On the concentration of the number of solutions of random satisfiability formulas. \emph{Random Structures \& Algorithms} 45, 362--382. \doi{10.1002/rsa.20501}.
+\bibitem{earlier} T. Atashbar (2026). \emph{The Typical Random Game Has Fewer Nash Equilibria Than the Average}. Version 1.1, 12 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25111642} (all versions); version 1.1: \doi{10.5281/zenodo.25112191}. \href{https://hexagonmath.org/pdf/2612.01510v2}{HexagonMath 2612.01510v2}.
+\bibitem{second} T. Atashbar (2026). \emph{The Second-Moment Exponent of the Number of Nash Equilibria in Random Bimatrix Games Is Attained at a Symmetric Point}. Version 1.0, 15 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25253441} (all versions); version 1.0: \doi{10.5281/zenodo.25253442}.
+\bibitem{gaussian} T. Atashbar (2026). \emph{The Typical Number of Nash Equilibria in Gaussian Bimatrix Games}. Version 1.2, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25341317} (all versions); version 1.2: \doi{10.5281/zenodo.25363378}.
+\bibitem{univ} T. Atashbar (2026). \emph{Finite-Variance Universality for the Typical Number of Nash Equilibria}. Version 1.0, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25362771} (all versions); version 1.0: \doi{10.5281/zenodo.25362772}.
+\bibitem{companion} T. Atashbar (2026). \emph{Payoff Correlation and the Typical Number of Nash Equilibria}. Version 1.1, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25363143} (all versions); version 1.1: \doi{10.5281/zenodo.25364507}.
+\bibitem{azaiswschebor} J.-M. Aza\"is and M. Wschebor (2009). \emph{Level Sets and Extrema of Random Processes and Fields}. Wiley, Hoboken.
+\bibitem{bw} J. Berg and M. Weigt (1999). Entropy and typical properties of Nash equilibria in two-player games. \emph{Europhysics Letters} 48, 129--135. \doi{10.1209/epl/i1999-00456-2}. \arxiv{cond-mat/9905076}.
+\bibitem{berg} J. Berg (2000). Statistical mechanics of random two-player games. \emph{Physical Review E} 61, 2327--2339. \doi{10.1103/PhysRevE.61.2327}. \arxiv{cond-mat/9910357}.
+\bibitem{bblm} S. Boucheron, O. Bousquet, G. Lugosi and P. Massart (2005). Moment inequalities for functions of independent random variables. \emph{Annals of Probability} 33, 514--560. \doi{10.1214/009117904000000856}.
+\bibitem{efronstein} B. Efron and C. Stein (1981). The jackknife estimate of variance. \emph{Annals of Statistics} 9, 586--596.
+\bibitem{mb} A. McLennan and J. Berg (2005). Asymptotic expected number of Nash equilibria of two-player normal form games. \emph{Games and Economic Behavior} 51, 264--295. \doi{10.1016/j.geb.2004.10.008}.
+\bibitem{nash} J. F. Nash, Jr. (1950). Equilibrium points in $n$-person games. \emph{Proceedings of the National Academy of Sciences} 36, 48--49. \doi{10.1073/pnas.36.1.48}.
+\bibitem{prekopa} A. Pr\'ekopa (1973). \href{https://acta.bibl.u-szeged.hu/14411/}{On logarithmic concave measures and functions}. \emph{Acta Scientiarum Mathematicarum (Szeged)} 34, 335--343.
+\bibitem{rinott} Y. Rinott and M. Scarsini (2000). On the number of pure strategy Nash equilibria in random games. \emph{Games and Economic Behavior} 33, 274--293. \doi{10.1006/game.1999.0775}.
+\bibitem{roberts} D. P. Roberts (2005). Pure Nash equilibria of coordination matrix games. \emph{Economics Letters} 89, 7--11. \doi{10.1016/j.econlet.2005.01.024}.
+\bibitem{sidak} Z. \v{S}id\'ak (1967). Rectangular confidence regions for the means of multivariate normal distributions. \emph{Journal of the American Statistical Association} 62, 626--633. \doi{10.1080/01621459.1967.10482935}.
+\bibitem{steele} J. M. Steele (1986). An Efron--Stein inequality for nonsymmetric statistics. \emph{Annals of Statistics} 14, 753--758.
+\bibitem{subag} E. Subag (2017). The complexity of spherical $p$-spin models---a second moment approach. \emph{Annals of Probability} 45, 3385--3450. \doi{10.1214/16-AOP1139}.
+\end{thebibliography}
+\endgroup
+\end{document}

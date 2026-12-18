@@ -1,0 +1,7 @@
+SymPy 1.14.0 | rational checks, no floating point
+PASS k = 2 | vector pairs = 3 | r = (-1, -9/20, 0, 2/3, 1)
+PASS k = 3 | vector pairs = 3 | r = (-1, -9/20, 0, 2/3, 1)
+PASS k = 4 | vector pairs = 3 | r = (-1, -9/20, 0, 2/3, 1)
+PASS k = 5 | vector pairs = 3 | r = (-1, -9/20, 0, 2/3, 1)
+PASS 60 joint regressions and 12 fixed-sum chart Jacobians
+Finite checks only. The general covariance argument is analytic.
