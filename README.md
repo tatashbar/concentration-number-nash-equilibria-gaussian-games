@@ -3,7 +3,7 @@
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
 Tohid Atashbar. Version 1.2, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25365353 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25370632 . Version 1.0: https://doi.org/10.5281/zenodo.25365354
+DOI: https://doi.org/10.5281/zenodo.25365353 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.25400960 . Version 1.1: https://doi.org/10.5281/zenodo.25370632 . Version 1.0: https://doi.org/10.5281/zenodo.25365354
 
 Changes in version 1.2: the abstract, the related-work part of the introduction and the reference list name the sixth text of the series, "The Dimension Limit for the Number of Nash Equilibria in Gaussian Bimatrix Games" (version 1.0), which proves conditions that any failure of convergence of the means a_n(r) must satisfy and does not prove convergence; the abstract and the reference list cite the current versions of the other texts (Gaussian 1.5, finite-variance 1.3, payoff correlation 1.4, correlation -9/20 1.1), and the two statements of the payoff-correlation text used in Corollary 7.8 are cited from its version 1.4 (same numbers as in version 1.3). There is no change in the mathematics, the programs or the results.
 
