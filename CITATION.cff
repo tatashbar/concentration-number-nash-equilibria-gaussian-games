@@ -5,8 +5,8 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
-date-released: "2026-12-17"
+version: "1.1"
+date-released: "2026-12-18"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/concentration-number-nash-equilibria-gaussian-games"
 abstract: "For an n by n bimatrix game with independent standard Gaussian payoff pairs of within-cell correlation r in [-1,1], the paper proves that the normalized logarithm of the number of Nash equilibria concentrates around its mean uniformly in r, including identical payoffs and zero sum: an exponential upper tail, a stretched exponential lower tail, almost sure and L^p convergence along every deterministic sequence of correlations, joint equicontinuity of the mean log count and of the normalized log moments, and a simultaneous upper deviation bound over all regular correlations. The convergence of the means is not proved. Not yet peer reviewed."

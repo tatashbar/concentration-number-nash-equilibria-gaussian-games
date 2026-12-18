@@ -7,8 +7,8 @@
 \usepackage[hidelinks,hyperfootnotes=false,pdftitle={Concentration of the Number of Nash Equilibria in Gaussian Bimatrix Games Across the Full Correlation Range},pdfauthor={Tohid Atashbar}]{hyperref}
 \DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
 \DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
-\newcommand{\paperversion}{1.0}
-\newcommand{\paperdate}{17 December 2026}
+\newcommand{\paperversion}{1.1}
+\newcommand{\paperdate}{18 December 2026}
 \newcommand{\repourl}{https://github.com/tatashbar/concentration-number-nash-equilibria-gaussian-games}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
@@ -31,7 +31,7 @@
 \date{Version \paperversion, \paperdate}
 \begin{document}
 \maketitle
-\begin{abstract}
+\begin{abstract}\lefthyphenmin=2 \righthyphenmin=3
 We count all pure and mixed Nash equilibria in an $n\times n$ game
 with independent standard Gaussian payoff pairs of within-cell
 correlation $r$. Let $N_n(r)$ be this count and $a_n(r)$ the
@@ -62,12 +62,20 @@ These arguments
 reduce existence of a continuous limiting rate on the closed
 interval to convergence of the means on a dense subset of its
 interior. The text belongs to a series with our texts ``The Typical
-Number of Nash Equilibria in Gaussian Bimatrix Games'' (version 1.2,
+Number of Nash Equilibria in Gaussian Bimatrix Games'' (version 1.4,
 doi:10.5281/zenodo.25341317), ``Finite-Variance Universality for
-the Typical Number of Nash Equilibria'' (version 1.0,
-doi:10.5281/zenodo.25362771) and ``Payoff Correlation and the
-Typical Number of Nash Equilibria'' (version 1.1,
-doi:10.5281/zenodo.25363143). The paper has not yet been peer
+the Typical Number of Nash Equilibria'' (version 1.2,
+doi:10.5281/zenodo.25362771), ``Payoff Correlation and the
+Typical Number of Nash Equilibria'' (version 1.3,
+doi:10.5281/zenodo.25363143) and ``The Typical Number of Nash Equilibria in Gaussian Bimatrix Games at Correlation $-9/20$''
+(version 1.0, doi:10.5281/zenodo.25370097).
+The last of these proves with computer assistance that the means
+$a_n(r)$ converge at $r=-9/20$, to a constant in
+$(0.1981269210,0.1981269238)$, and on an open interval about $-9/20$
+of unspecified length. The payoff-correlation text identifies the limit
+near zero sum and, using computer-assisted results of the Gaussian
+text, near independence; at other fixed correlations convergence of
+the means remains open. The paper has not yet been peer
 reviewed.
 \end{abstract}
 
@@ -218,19 +226,26 @@ rate of \cite{gaussian} holds for independent
 payoffs from any absolutely continuous law with mean zero and
 variance one. Our companion text
 \cite{companion} proves pointwise growth bounds and the exponent of
-the mean (its Theorems~1 and~5) and studies the identification of
+the mean (its Theorems~1 and~6) and studies the identification of
 the limiting rate. It also proves, by a different argument and
 uniformly for $|r|\le r_*<1$, concentration of $L_n(r)$ with
 inverse-power bounds of every order on both tails and an exponential
-upper tail (its Theorems~17 and~18), the comparison of the means at
-nearby dimensions (its Theorem~18) and equicontinuity of the means
-on compact subintervals of $(-1,1)$ (its Corollary~19). The present
+upper tail (its Theorems~18 and~19), the comparison of the means at
+nearby dimensions (its Theorem~19) and equicontinuity of the means
+on compact subintervals of $(-1,1)$ (its Corollary~20). The present
 text gives such bounds uniformly on the closed interval $[-1,1]$,
 including identical payoffs, zero sum and sequences approaching
 either, with a stretched-exponential lower tail. We use the growth bounds of
 \cite{companion} only in the application at the end of
 Section~\ref{e6:sec}. The proofs of Theorems~\ref{main:conc}
 and~\ref{main:continuity} are independent of that text.
+Our text \cite{minus} proves with computer assistance that the
+means $a_n(r)$ converge at $r=-9/20$, to a constant in
+$(0.1981269210,0.1981269238)$, and on an open interval about
+$-9/20$ of unspecified length. The text \cite{companion} identifies
+the limit near zero sum and, using computer-assisted results of
+\cite{gaussian}, near independence; at other fixed correlations
+convergence of the means remains open.
 
 \paragraph{Why a projection helps.}
 Changing an entry can create or remove many equilibria. Instead
@@ -2411,8 +2426,8 @@ suppose there are $d_r,e_r>0$ for which
 \end{equation}
 These are the pointwise growth and mean results of our companion
 text: Theorem~1 (exponential growth and separation, for each fixed
-$-1<r\le1$) and Theorem~5 (the exponent of the mean, for each fixed
-$-1\le r\le1$) of its version~1.1 \cite{companion}. We state the
+$-1<r\le1$) and Theorem~6 (the exponent of the mean, for each fixed
+$-1\le r\le1$) of its version~1.3 \cite{companion}. We state the
 input separately to distinguish its role from the concentration,
 exponential upper tail and equicontinuity proved above.
 
@@ -2527,9 +2542,9 @@ change. The integer inputs serve only to test the algebra. The
 Gaussian tail bounds follow from the analytic arguments above.
 \section{How this work was carried out}\label{sec:howdone}
 
-{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and Claude Fable~5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
 
-\textbf{Status of the claims:} \emph{Proved in the text without computer assistance, using no result of our other texts (standard published tools are cited where they are used):} Theorems~\ref{main:conc} and~\ref{main:continuity}; Lemma~\ref{ep:smallval} and Corollary~\ref{lem:intermediate}; Theorem~\ref{ep6:margin}, Lemma~\ref{lem:sep6} and Claims~\ref{mg:forward} and~\ref{mg:reverse}; Theorem~\ref{ep6:concentration}; Theorem~\ref{ep6:exp} and Corollary~\ref{ep6:tau}; the bounds \eqref{s6:tails}, \eqref{s6:change} and \eqref{s6:thin} and Proposition~\ref{s6:dim}; Theorem~\ref{e6:main}, Lemmas~\ref{e6:spectral}, \ref{e6:geo} and~\ref{d6:det}, Corollary~\ref{e6:logdet} (not used later), Proposition~\ref{e6:survive} and Corollary~\ref{e6:powers}; Corollary~\ref{cor:dense}. \emph{Proved given public statements of another text:} Corollary~\ref{e6:gap} and the remarks after it, given the input \eqref{eq:comp}, which is supplied by Theorems~1 and~5 of version~1.1 of our text \cite{companion} (both proved there without computer assistance; not yet peer reviewed). \emph{Sketch only:} the weighted versions of Theorems~\ref{ep6:margin}, \ref{ep6:concentration} and~\ref{ep6:exp} described in the paragraph on deterministic support weights in Section~\ref{s6:sec}; the bound \eqref{s6:bands} is proved given these weighted versions, and no other statement uses it. \emph{Tests only, not proofs:} the three programs of Section~\ref{sec:conclusions} (\texttt{check\_projection.py}, \texttt{chart\_check.py}, \texttt{count\_examples.py}) are finite tests of algebraic identities and of exact counts in small examples; they prove nothing.
+\textbf{Status of the claims:} \emph{Proved in the text without computer assistance, using no result of our other texts (standard published tools are cited where they are used):} Theorems~\ref{main:conc} and~\ref{main:continuity}; Lemma~\ref{ep:smallval} and Corollary~\ref{lem:intermediate}; Theorem~\ref{ep6:margin}, Lemma~\ref{lem:sep6} and Claims~\ref{mg:forward} and~\ref{mg:reverse}; Theorem~\ref{ep6:concentration}; Theorem~\ref{ep6:exp} and Corollary~\ref{ep6:tau}; the bounds \eqref{s6:tails}, \eqref{s6:change} and \eqref{s6:thin} and Proposition~\ref{s6:dim}; Theorem~\ref{e6:main}, Lemmas~\ref{e6:spectral}, \ref{e6:geo} and~\ref{d6:det}, Corollary~\ref{e6:logdet} (not used later), Proposition~\ref{e6:survive} and Corollary~\ref{e6:powers}; Corollary~\ref{cor:dense}. \emph{Proved given public statements of another text:} Corollary~\ref{e6:gap} and the remarks after it, given the input \eqref{eq:comp}, which is supplied by Theorems~1 and~6 of version~1.3 of our text \cite{companion} (both proved there without computer assistance; not yet peer reviewed). \emph{Sketch only:} the weighted versions of Theorems~\ref{ep6:margin}, \ref{ep6:concentration} and~\ref{ep6:exp} described in the paragraph on deterministic support weights in Section~\ref{s6:sec}; the bound \eqref{s6:bands} is proved given these weighted versions, and no other statement uses it. \emph{Tests only, not proofs:} the three programs of Section~\ref{sec:conclusions} (\texttt{check\_projection.py}, \texttt{chart\_check.py}, \texttt{count\_examples.py}) are finite tests of algebraic identities and of exact counts in small examples; they prove nothing.
 
 \textbf{Limits:} The model has independent cells and standard Gaussian payoffs with a common within-cell correlation $r\in[-1,1]$. We do not prove that the means $a_n(r)$ converge; Corollary~\ref{cor:dense} reduces their convergence on $[-1,1]$ to convergence on a dense subset of $(-1,1)$. The simultaneous bound over correlations in Theorem~\ref{main:continuity} concerns upward deviations only and regular correlations only; no simultaneous lower bound is claimed. The exponent $\nu$ of the lower tail and the constants are not computed, and no claim of optimality is made. The modulus \eqref{e6:mod} and the quantitative bounds marked by $K$ are stated under the lower bound \eqref{eq:lower}, which this text does not prove; on compact subsets of $(-1,1]$ it follows from the companion text through \eqref{eq:comp}. The bound \eqref{s6:bands} rests on a sketch. The proofs have not been checked by a proof assistant.
 
@@ -2538,13 +2553,14 @@ Gaussian tail bounds follow from the analytic arguments above.
 \begingroup
 \small
 \begin{thebibliography}{20}
-\setlength{\itemsep}{4pt}
+\setlength{\itemsep}{3pt}
 \bibitem{abbemontanari} E. Abbe and A. Montanari (2014). On the concentration of the number of solutions of random satisfiability formulas. \emph{Random Structures \& Algorithms} 45, 362--382. \doi{10.1002/rsa.20501}.
 \bibitem{earlier} T. Atashbar (2026). \emph{The Typical Random Game Has Fewer Nash Equilibria Than the Average}. Version 1.1, 12 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25111642} (all versions); version 1.1: \doi{10.5281/zenodo.25112191}. \href{https://hexagonmath.org/pdf/2612.01510v2}{HexagonMath 2612.01510v2}.
 \bibitem{second} T. Atashbar (2026). \emph{The Second-Moment Exponent of the Number of Nash Equilibria in Random Bimatrix Games Is Attained at a Symmetric Point}. Version 1.0, 15 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25253441} (all versions); version 1.0: \doi{10.5281/zenodo.25253442}.
-\bibitem{gaussian} T. Atashbar (2026). \emph{The Typical Number of Nash Equilibria in Gaussian Bimatrix Games}. Version 1.2, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25341317} (all versions); version 1.2: \doi{10.5281/zenodo.25363378}.
-\bibitem{univ} T. Atashbar (2026). \emph{Finite-Variance Universality for the Typical Number of Nash Equilibria}. Version 1.0, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25362771} (all versions); version 1.0: \doi{10.5281/zenodo.25362772}.
-\bibitem{companion} T. Atashbar (2026). \emph{Payoff Correlation and the Typical Number of Nash Equilibria}. Version 1.1, 17 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25363143} (all versions); version 1.1: \doi{10.5281/zenodo.25364507}.
+\bibitem{gaussian} T. Atashbar (2026). \emph{The Typical Number of Nash Equilibria in Gaussian Bimatrix Games}. Version 1.4, 18 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25341317} (all versions).
+\bibitem{univ} T. Atashbar (2026). \emph{Finite-Variance Universality for the Typical Number of Nash Equilibria}. Version 1.2, 18 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25362771} (all versions).
+\bibitem{companion} T. Atashbar (2026). \emph{Payoff Correlation and the Typical Number of Nash Equilibria}. Version 1.3, 18 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25363143} (all versions); version 1.3: \doi{10.5281/zenodo.25370207}.
+\bibitem{minus} T. Atashbar (2026). \emph{The Typical Number of Nash Equilibria in Gaussian Bimatrix Games at Correlation $-9/20$}. Version 1.0, 18 December. Preprint, not yet peer reviewed. \doi{10.5281/zenodo.25370097} (all versions); version 1.0: \doi{10.5281/zenodo.25370098}.
 \bibitem{azaiswschebor} J.-M. Aza\"is and M. Wschebor (2009). \emph{Level Sets and Extrema of Random Processes and Fields}. Wiley, Hoboken.
 \bibitem{bw} J. Berg and M. Weigt (1999). Entropy and typical properties of Nash equilibria in two-player games. \emph{Europhysics Letters} 48, 129--135. \doi{10.1209/epl/i1999-00456-2}. \arxiv{cond-mat/9905076}.
 \bibitem{berg} J. Berg (2000). Statistical mechanics of random two-player games. \emph{Physical Review E} 61, 2327--2339. \doi{10.1103/PhysRevE.61.2327}. \arxiv{cond-mat/9910357}.
