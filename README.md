@@ -63,9 +63,9 @@ It verifies the SHA-256 manifest, reruns the three programs into a new temporary
 - **The Typical Number of Nash Equilibria in Gaussian Bimatrix Games at Correlation -9/20** (Gaussian payoffs of within-cell correlation -9/20: computer-assisted proof that the means a_n(r) converge at r = -9/20, to a constant in (0.1981269210, 0.1981269238), and on an open interval about -9/20 of unspecified length): https://github.com/tatashbar/typical-number-nash-equilibria-correlation-minus-9-20 , DOI https://doi.org/10.5281/zenodo.25370097 (all versions).
 - **The Dimension Limit for the Number of Nash Equilibria in Gaussian Bimatrix Games** (Gaussian payoffs correlated within each cell: conditions that any failure of convergence of the means a_n(r) must satisfy; it does not prove convergence, and whether the limit exists at every correlation remains open): https://github.com/tatashbar/dimension-limit-nash-equilibria-gaussian-games , DOI https://doi.org/10.5281/zenodo.25400153 (all versions).
 
-## Citation
+## How to cite
 
-Tohid Atashbar (2026). Concentration of the Number of Nash Equilibria in Gaussian Bimatrix Games Across the Full Correlation Range. Version 1.2, 18 December 2026. Not yet peer reviewed. See also `CITATION.cff`.
+Atashbar, T. (2026). *Concentration of the Number of Nash Equilibria in Gaussian Bimatrix Games Across the Full Correlation Range.* Version 1.2, 18 December 2026. https://doi.org/10.5281/zenodo.25365353 (all versions); https://github.com/tatashbar/concentration-number-nash-equilibria-gaussian-games. See `CITATION.cff`.
 
 ## How this work was carried out
 
